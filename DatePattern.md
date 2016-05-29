@@ -29,27 +29,27 @@
 以下是内置pattern:
 
 
-常量 											| 值
-:---- 										| :---------
-`COMMON_DATE`  								| `yyyy-MM-dd`
-`CHINESE_COMMON_DATE`  						| `yyyy年MM月dd日`
-`COMMON_TIME`  								| `HH:mm:ss`
-`COMMON_TIME_WITHOUT_SECOND`  					| `HH:mm`
-`COMMON_DATE_AND_TIME`  						| `yyyy-MM-dd HH:mm:ss`
-`CHINESE_COMMON_DATE_AND_TIME`  				| `yyyy年MM月dd日 HH:mm:ss`
-`COMMON_DATE_AND_TIME_WITH_MILLISECOND`			| `yyyy-MM-dd HH:mm:ss.SSS`
-`COMMON_DATE_AND_TIME_WITHOUT_SECOND`  			| `yyyy-MM-dd HH:mm`
-`COMMON_DATE_AND_TIME_WITHOUT_YEAR_AND_SECOND`  	| `MM-dd HH:mm`
-`TIMESTAMP`  									| `yyyyMMddHHmmss`
-`TIMESTAMP_WITH_MILLISECOND`  					| `yyyyMMddHHmmssSSS`
-`YEAR_AND_MONTH`  							| `yyyy-MM`
-`MONTH_AND_DAY`  								| `MM-dd`
-`MONTH_AND_DAY_WITH_WEEK`  					| `MM-dd(E)`
-`ddMMyyyyHHmmss`  							| `dd/MM/yyyy HH:mm:ss`
-`yy`  										| `yy`
-`yyyy`  										| `yyyy`
-`MM`  										| `MM`
-`yyyyMMdd`  									| `yyyyMMdd`
-`mmss`  										| `mmss`
-`HH`  										| `HH`
-`TO_STRING_STYLE`  							| `EEE MMM dd HH:mm:ss zzz yyyy`
+常量 														| 值
+:---- 													| :---------
+`DatePattern.COMMON_DATE`  								| `yyyy-MM-dd`
+`DatePattern.CHINESE_COMMON_DATE`  							| `yyyy年MM月dd日`
+`DatePattern.COMMON_TIME`  								| `HH:mm:ss`
+`DatePattern.COMMON_TIME_WITHOUT_SECOND`  					| `HH:mm`
+`DatePattern.COMMON_DATE_AND_TIME`  						| `yyyy-MM-dd HH:mm:ss`
+`DatePattern.CHINESE_COMMON_DATE_AND_TIME`  					| `yyyy年MM月dd日 HH:mm:ss`
+`DatePattern.COMMON_DATE_AND_TIME_WITH_MILLISECOND`			| `yyyy-MM-dd HH:mm:ss.SSS`
+`DatePattern.COMMON_DATE_AND_TIME_WITHOUT_SECOND`  			| `yyyy-MM-dd HH:mm`
+`DatePattern.COMMON_DATE_AND_TIME_WITHOUT_YEAR_AND_SECOND`  	| `MM-dd HH:mm`
+`DatePattern.TIMESTAMP`  									| `yyyyMMddHHmmss`
+`DatePattern.TIMESTAMP_WITH_MILLISECOND`  					| `yyyyMMddHHmmssSSS`
+`DatePattern.YEAR_AND_MONTH`  								| `yyyy-MM`
+`DatePattern.MONTH_AND_DAY`  								| `MM-dd`
+`DatePattern.MONTH_AND_DAY_WITH_WEEK`  						| `MM-dd(E)`
+`DatePattern.ddMMyyyyHHmmss`  								| `dd/MM/yyyy HH:mm:ss`
+`DatePattern.yy`  										| `yy`
+`DatePattern.yyyy`  										| `yyyy`
+`DatePattern.MM`  										| `MM`
+`DatePattern.yyyyMMdd`  									| `yyyyMMdd`
+`DatePattern.mmss`  										| `mmss`
+`DatePattern.HH`  										| `HH`
+`DatePattern.TO_STRING_STYLE`  							| `EEE MMM dd HH:mm:ss zzz yyyy`

@@ -1,4 +1,4 @@
-# [DatePattern](src/main/java/com/feilong/core/DatePattern.java) 内置常用的时间pattern
+[DatePattern](https://github.com/venusdrogon/feilong-core/tree/master/src/main/java/com/feilong/core/DatePattern.java) 内置常用的时间pattern
 
 当需要将时间转成指定格式的字符串的时候,
 

@@ -73,10 +73,10 @@ Type 			| 判断依据
 `null==Object`  	| 直接返回 `true`
 `Collection`  	| 使用其 `Collection#isEmpty()`
 `Map`  			| 使用其 `Map#isEmpty()`
-`String`  		| 使用 `String#trim().length()<=0`效率高;
+`CharSequence`  	| 判断每个字符是否是`isWhitespace`;
 `Enumeration`  	| 使用 `Enumeration#hasMoreElements()`
 `Iterator`  		| 使用 `Iterator#hasNext()`
-`Object[]`  		| 判断`length==0`;注:二维数组不管是primitive 还是包装类型,都instanceof Object[];
+`Object[]`  		| 判断`length==0`;注:二维数组不管是`primitive` 还是包装类型,都`instanceof Object[]`;
 `byte[]`			| 判断`length==0`
 `char[]`			| 判断`length==0`
 `int[]`			| 判断`length==0`

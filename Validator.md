@@ -1,5 +1,8 @@
 [Validator](/src/main/java/com/feilong/core/Validator.java)  判断对象是否为null或者Empty
 
+
+#示例:
+
 当你需要判断字符串是否是null或者empty的时候, 比如
 
 ```JAVA
@@ -22,6 +25,9 @@
 ```
 
 替代,可以有效的避免由于手误带来的不必要的错误,并且代码可读性更高,对于字符串的判断 方法等同于 `org.apache.commons.lang3.StringUtils.isBlank(CharSequence)`
+
+
+#支持判断类型
 
 Validator除了可以判断字符串之外,还支持判断以下类型:
 

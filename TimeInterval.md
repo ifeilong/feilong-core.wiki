@@ -1,4 +1,4 @@
-# [TimeInterval](src/main/java/com/feilong/core/TimeInterval.java) 定义了常见的时间间隔
+[TimeInterval](https://github.com/venusdrogon/feilong-core/tree/master/src/main/java/com/feilong/core/TimeInterval.java) 定义了常见的时间间隔
 
 当需要使用`时间间隔`的时候,
 

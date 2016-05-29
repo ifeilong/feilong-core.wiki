@@ -1,4 +1,4 @@
-[Validator](/src/main/java/com/feilong/core/Validator.java)  判断对象是否为null或者Empty
+[Validator](https://github.com/venusdrogon/feilong-core/tree/master/src/main/java/com/feilong/core/Validator.java) 判断`给定的对象`是否为`null`或者`empty`
 
 
 ## 示例:

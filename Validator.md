@@ -3,7 +3,7 @@
 
 ## 示例:
 
-当你需要判断字符串是否是null或者empty的时候, 原先你可能写作:
+当你需要判断`字符串`是否是null或者empty的时候, 原先你可能写作:
 
 ```JAVA
 
@@ -24,7 +24,29 @@
 
 ```
 
-优点:
+
+当你需要判断`list`是否是null或者empty的时候, 原先你可能写作:
+
+```JAVA
+
+	if(i18nObjs==null || i18nObjs.size()==0){
+		//do some logic
+	
+	}
+```
+
+现在你可以写作:
+
+```JAVA
+
+	if (Validator.isNullOrEmpty(i18nObjs)){
+		//do some logic
+	
+	}
+
+```
+
+** 优点:**
 
 1.  代码可读性更高
 2.  代码简练

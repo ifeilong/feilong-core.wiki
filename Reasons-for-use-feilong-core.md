@@ -56,7 +56,8 @@
 
 ```JAVA
 
-	BundleValidateResult result = bundleManager.validateBundle(3L, ConvertUtil.toList(9L, 10L, 13L, 18L, 20L), 10);
+	List<Long> skuIds=ConvertUtil.toList(9L, 10L, 13L, 18L, 20L);
+	BundleValidateResult result = bundleManager.validateBundle(3L, skuIds, 10);
 
 ```
 

@@ -67,8 +67,8 @@
 
 ## 不能不说的异常
 
-都知道 JAVA 有 checked exception 和 uncheckedException 之分,也就是我们常说的 RuntimeException和 Exception
-checked exception有其使用场景,但是我们日常开发中的 大部分是不需要特殊处理的 
+都知道 JAVA 有 `checked exception` 和 `uncheckedException` 之分,也就是我们常说的 `RuntimeException`和 `Exception`
+`checked exception`有其使用场景,但是我们日常开发中的 大部分是不需要特殊处理的 
 
 比如,大部分同学的代码都是 这样的 
 
@@ -86,9 +86,9 @@ checked exception有其使用场景,但是我们日常开发中的 大部分是�
 
 ```
 
-其实细究下来,上述代码是不合理的, 如果转换的时候出现了异常,这里就会发生数据没有转换过去的情况,这理论上是 RuntimeException,但是 org.apache.commons.beanutils.BeanUtils 里面使用的是Exception
+其实细究下来,上述代码是不合理的, 如果转换的时候出现了异常,这里就会发生数据没有转换过去的情况,这理论上是 RuntimeException,但是 `org.apache.commons.beanutils.BeanUtils` 里面使用的是`Exception`
 
-这时可以使用  com.feilong.core.bean.BeanUtil
+这时可以使用  `com.feilong.core.bean.BeanUtil`
 
 ```JAVA
 
@@ -98,7 +98,7 @@ checked exception有其使用场景,但是我们日常开发中的 大部分是�
     }
 ```
 
-代码简介,而且内部包装成的是 RuntimeException,如果需要特殊处理,你依然可以 try...catch....
+代码简介,而且内部包装成的是 `RuntimeException`,如果需要特殊处理,你依然可以 `try...catch....`
 
 
 

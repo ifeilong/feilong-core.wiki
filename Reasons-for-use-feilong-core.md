@@ -1,10 +1,10 @@
-使用feilong-core的理由
+使用`feilong-core`的理由
 
 1.  国内中文注释最完善的中文JAVA API
 2.  国内最易用的JAVA API
 3.  有常用的工具类
 4.	有常用的JAVA常量
-5.	一些Exception转成了RuntimeException,可以减少非必要的代码
+5.	一些`Exception`转成了`RuntimeException`,可以减少不必要的代码
 
 
 ## "看一眼你就会爱上他"的方法 
@@ -20,7 +20,7 @@
 	List<Long> itemIds = new ArrayList<Long>();
 	itemIds.add(itemId);
 	
-	sdkItemManager.findItemImageByItemIds(itemIds, null)
+	sdkItemManager.findItemImageByItemIds(itemIds, null);
 ```
 
 总感觉怪怪的, 很烦人
@@ -30,7 +30,7 @@
 
 ```JAVA
 
-	sdkItemManager.findItemImageByItemIds(ConvertUtil.toList(itemId), null)
+	sdkItemManager.findItemImageByItemIds(ConvertUtil.toList(itemId), null);
 ```
 
 
@@ -41,13 +41,13 @@
 
 ```JAVA
 
-		List<Long> skuIds = new ArrayList<Long>();
-		skuIds.add(9L);
-		skuIds.add(10L);
-		skuIds.add(13L);
-		skuIds.add(18L);
-		skuIds.add(20L);
-		BundleValidateResult result = bundleManager.validateBundle(3L, skuIds, 10);
+	List<Long> skuIds = new ArrayList<Long>();
+	skuIds.add(9L);
+	skuIds.add(10L);
+	skuIds.add(13L);
+	skuIds.add(18L);
+	skuIds.add(20L);
+	BundleValidateResult result = bundleManager.validateBundle(3L, skuIds, 10);
 
 ```
 
@@ -65,7 +65,7 @@
 
 
 
-## 不能不说的异常
+## 不能不说的异常处理
 
 都知道 JAVA 有 `checked exception` 和 `uncheckedException` 之分,也就是我们常说的 `RuntimeException`和 `Exception`
 `checked exception`有其使用场景,但是我们日常开发中的 大部分是不需要特殊处理的 
@@ -99,12 +99,3 @@
 ```
 
 代码简介,而且内部包装成的是 `RuntimeException`,如果需要特殊处理,你依然可以 `try...catch....`
-
-
-
-
-
-
-
-
-

@@ -7,7 +7,9 @@
 5.	一些Exception转成了RuntimeException,可以减少非必要的代码
 
 
-## 看一眼你就会爱上他的方法 
+## "看一眼你就会爱上他"的方法 
+
+### ConvertUtil.toList(T...)
 
 曾经,你调用每个api的时候,该api需要一个list参数, 但是你现在只有单对象
 

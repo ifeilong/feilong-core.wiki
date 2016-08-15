@@ -107,7 +107,7 @@ http://stackoverflow.com/questions/22797964/is-inconsistency-in-rounding-between
 	- `java.math.BigDecimal.BigDecimal(double)` 
 	- `java.math.BigDecimal.BigDecimal(String)`
   
-	请使用  `java.math.BigDecimal.BigDecimal(String)`
+	请使用  `java.math.BigDecimal.BigDecimal(String)`)(PS:如果你使用 `sonar` 进行代码扫描的话,它会给你提示和建议)
 - 比较两个 `BigDecimal` 大小,请使用 `java.math.BigDecimal.compareTo(BigDecimal)` 方法,而**不要**使用 `java.math.BigDecimal.equals(Object)`方法,
   
   因为

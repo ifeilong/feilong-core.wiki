@@ -1,6 +1,6 @@
 [DatePattern](https://github.com/venusdrogon/feilong-core/tree/master/src/main/java/com/feilong/core/DatePattern.java) 内置常用的时间pattern
 
-## 简介
+## 1.简介
 
 当需要 `将时间转成指定格式的字符串` 的时候,
 
@@ -20,13 +20,13 @@
 
 ```
 
-### **优点**
+### 1.1 优点
 
 1.	代码可读性更高
 1.	可以有效的避免由于手误带来的不必要的错误
 
 
-## 内置pattern
+## 2.内置pattern
 
 以下是内置pattern:
 

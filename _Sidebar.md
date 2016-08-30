@@ -1,4 +1,4 @@
 - core
-	-	[Validator](Validator.md)
-	- 	[TimeInterval](TimeInterval.md)
-	- 	[DatePattern](DatePattern.md)
+	-	[Validator](Validator)
+	- 	[TimeInterval](TimeInterval)
+	- 	[DatePattern](DatePattern)

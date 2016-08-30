@@ -1,5 +1,7 @@
 [TimeInterval](https://github.com/venusdrogon/feilong-core/tree/master/src/main/java/com/feilong/core/TimeInterval.java) 定义了常见的时间间隔
 
+## 1.简介
+
 当需要使用`时间间隔`的时候,
 
 原先你可能写作:
@@ -20,8 +22,7 @@
 	
 ```
 
-
-**优点**
+### 1.1**优点**
 
 1.  代码可读性更高
-2.  可以有效的避免由于手误带来的不必要的错误
+1.  可以有效的避免由于手误带来的不必要的错误

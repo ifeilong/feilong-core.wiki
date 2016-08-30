@@ -6,7 +6,7 @@
 
 ```JAVA
 
-	DateUtil.date2String(new Date(), "yyyy-MM-dd HH:mm:ss")
+	DateUtil.toString(new Date(), "yyyy-MM-dd HH:mm:ss")
 	
 ```
 
@@ -14,7 +14,7 @@
 
 ```JAVA
 
-	DateUtil.date2String(new Date(), DatePattern.COMMON_DATE_AND_TIME)
+	DateUtil.toString(new Date(), DatePattern.COMMON_DATE_AND_TIME)
 
 ```
 

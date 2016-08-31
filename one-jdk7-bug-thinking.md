@@ -89,9 +89,9 @@ issue 参见 [https://github.com/venusdrogon/feilong-core/issues/165](https://gi
 
 经过搜索,发现 
 
-https://bugs.openjdk.java.net/browse/JDK-7131459
-https://bugs.openjdk.java.net/browse/JDK-8029896
-http://stackoverflow.com/questions/22797964/is-inconsistency-in-rounding-between-java-7-and-java-8-a-bug
+- https://bugs.openjdk.java.net/browse/JDK-7131459
+- https://bugs.openjdk.java.net/browse/JDK-8029896
+- http://stackoverflow.com/questions/22797964/is-inconsistency-in-rounding-between-java-7-and-java-8-a-bug
 
 `jdk7 `上是bug , `jdk8` 修复了
 

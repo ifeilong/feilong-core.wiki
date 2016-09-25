@@ -143,3 +143,171 @@
 当然,如果你确定copy的对象相同属性名称的类型是一致的, 你可以使用 `PropertyUtil` ,可以有效的避免不必要的类型转换,提高效率
 
 代码简介,而且内部包装成的是自定义的 `BeanOperationException`(`RuntimeException`),如果需要特殊处理,你依然可以 `try...catch...`
+
+## 3. 有丰富的javadoc
+
+调用方法的时候, 可以清晰的感知这个方法的 `作用`,`示例`,`说明点`,`参数`,`返回值`,`异常`等信息
+
+![](http://i.imgur.com/DG9X6vp.png)
+
+**源码示例:**
+
+```JAVA
+
+    /**
+     * 计算两个时间相差的的天数(<span style="color:red">绝对值</span>).
+     * 
+     * <h3>说明:</h3>
+     * <blockquote>
+     * <p>
+     * 值=两个时间相差毫秒的绝对值/{@link TimeInterval#MILLISECOND_PER_DAY}
+     * </p>
+     * </blockquote>
+     * 
+     * <h3>示例:</h3>
+     * 
+     * <blockquote>
+     * 
+     * <pre class="code">
+     * DateExtensionUtil.getIntervalDay(
+     *      toDate("2008-08-24",COMMON_DATE),
+     *      toDate("2008-08-27",COMMON_DATE)) = 3
+     * 
+     * DateExtensionUtil.getIntervalDay(
+     *      toDate("2016-08-21 12:00:00",COMMON_DATE_AND_TIME),
+     *      toDate("2016-08-22 11:00:00",COMMON_DATE_AND_TIME)) = 0
+     * 
+     * DateExtensionUtil.getIntervalDay(
+     *      toDate("2016-08-21",COMMON_DATE),
+     *      toDate("2016-08-22",COMMON_DATE)) = 1
+     *      
+     * DateExtensionUtil.getIntervalDay(
+     *      toDate("2016-02-28",COMMON_DATE),
+     *      toDate("2016-03-02",COMMON_DATE)) = 3
+     * 
+     * DateExtensionUtil.getIntervalDay(
+     *      toDate("2016-08-31",COMMON_DATE),
+     *      toDate("2016-09-02",COMMON_DATE)) = 2
+     * 
+     * </pre>
+     * 
+     * </blockquote>
+     * 
+     * @param date1
+     *            date1
+     * @param date2
+     *            date2
+     * @return 如果 <code>date1</code> 是null,抛出 {@link NullPointerException}<br>
+     *         如果 <code>date2</code> 是null,抛出 {@link NullPointerException}
+     * @see #getIntervalTime(Date, Date)
+     * @see #getIntervalDay(long)
+     * @since 1.6.0
+     */
+    public static int getIntervalDay(Date date1,Date date2){
+        return getIntervalDay(getIntervalTime(date1, date2));
+    }
+
+```
+
+## 4. 每个方法均有完善的 junit test
+
+方法的实现之后 有上述的javadoc 详细的描述这个方法的作用 特点,注意点等, 那么如果说明你写的东西都是正确的呢?
+
+我们有详细的 junit 单元测试, 每次构建的时候,都会经过maven 的单元测试周期
+
+比如 `MapUtilGetSubMapTest`
+
+```JAVA
+
+package com.feilong.core.util.maputiltest;
+
+import static java.util.Collections.emptyMap;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.hasEntry;
+import static org.hamcrest.Matchers.hasKey;
+import static org.hamcrest.Matchers.not;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThat;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.junit.Test;
+
+import com.feilong.core.util.MapUtil;
+
+public class MapUtilGetSubMapTest{
+
+    /**
+     * Test get sub map.
+     */
+    @Test
+    public void testGetSubMap(){
+        Map<String, Integer> map = new HashMap<String, Integer>();
+        map.put("a", 3007);
+        map.put("b", 3001);
+        map.put("c", 3001);
+        map.put("d", 3003);
+        Map<String, Integer> subMap = MapUtil.getSubMap(map, "a", "c");
+        assertThat(subMap, allOf(hasEntry("a", 3007), hasEntry("c", 3001), not(hasKey("b")), not(hasKey("d"))));
+    }
+
+    /**
+     * Test get sub map 1.
+     */
+    @Test
+    public void testGetSubMap1(){
+        Map<String, Integer> map = new HashMap<String, Integer>();
+        map.put("a", 3007);
+        map.put("b", 3001);
+        map.put("c", 3001);
+        map.put("d", 3003);
+        Map<String, Integer> subMap = MapUtil.getSubMap(map, "a", "c", "f");
+        assertThat(subMap, allOf(hasEntry("a", 3007), hasEntry("c", 3001), not(hasKey("b")), not(hasKey("d"))));
+    }
+
+    /**
+     * Test get sub map null keys.
+     */
+    @Test
+    public void testGetSubMapNullKeys(){
+        Map<String, Integer> map = new HashMap<String, Integer>();
+        map.put("a", 3007);
+        map.put("b", 3001);
+        map.put("c", 3001);
+        map.put("d", 3003);
+        assertEquals(map, MapUtil.getSubMap(map, null));
+    }
+
+    /**
+     * Test get sub map empty keys.
+     */
+    @Test
+    public void testGetSubMapEmptyKeys(){
+        Map<String, Integer> map = new HashMap<String, Integer>();
+        map.put("a", 3007);
+        map.put("b", 3001);
+        map.put("c", 3001);
+        map.put("d", 3003);
+        assertEquals(map, MapUtil.getSubMap(map));
+    }
+
+    /**
+     * Test get sub map null map.
+     */
+    @Test
+    public void testGetSubMapNullMap(){
+        assertEquals(emptyMap(), MapUtil.getSubMap(null, "a", "c"));
+    }
+
+    /**
+     * Test get sub map empty map.
+     */
+    @Test
+    public void testGetSubMapEmptyMap(){
+        assertEquals(emptyMap(), MapUtil.getSubMap(new HashMap<>(), "a", "c"));
+        assertEquals(emptyMap(), MapUtil.getSubMap(emptyMap(), "a", "c"));
+    }
+}
+
+```

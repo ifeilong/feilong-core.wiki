@@ -1,14 +1,14 @@
 使用`feilong-core`的理由
 ===========
 
-1.  有常用的工具类 (比如专门处理日期的 `DateUtil`,有专门处理 Collection 的 `CollectionsUtil` 等)
-1.	有常用的JAVA常量类 (比如日期格式 `DatePattern`, 时间间隔 `TimeInterval` 等)
-1.	不必要的`Exception` 转成了`RuntimeException`,可以减少不必要的代码
+1.  有常用的工具类 (如 处理日期的 `DateUtil`,处理 集合 的 `CollectionsUtil` 等)
+1.	有常用的JAVA常量类 (如日期格式 `DatePattern`, 时间间隔 `TimeInterval` 等)
+1.	不必要的`Exception` 转成了`RuntimeException`,减少不必要的代码
 1.  国内`中文注释`最完善的API
 1.  有完善的单元测试
 
 
-## 1.有"看一眼你就会爱上他"的方法 
+## 1."看一眼你就会爱上他"的方法 
 
 ### 1.1 ConvertUtil.toList(T...)
 
@@ -69,11 +69,11 @@
 
 ### 1.2 CollectionsUtil.getPropertyValueList(Collection<O>, String)
 
-> 循环集合 objectCollection,取到对象指定的属性 propertyName的值,拼成List(ArrayList). 
+> 循环集合 `objectCollection`,取到对象指定的属性 `propertyName` 的值,拼成 `List`(ArrayList). 
 
-很多场合下,你现在手头上有 bean list, 但是操作的时候,你可能需要使用每个bean里面的某个属性
+很多场合下,手头上有 `bean list`, 但是操作的时候,你可能需要使用每个bean里面的某个属性
 
-比如
+比如: 提取SalesOrderCommand list里面的id属性组成 `List<Long>`
 
 ```JAVA
 		List<SalesOrderCommand> salesOrderPage = sdkOrderDao.findOrdersWithOutPage(sorts, searchParam);
@@ -102,15 +102,16 @@
         List<OrderLineCommand> allLineList = sdkOrderLineDao.findOrderDetailListByOrderIds(idList);
 ```
 
-**PS:** 相似的方法 还有 `CollectionsUtil.getPropertyValueSet(Collection<O>, String)` 以及 `CollectionsUtil.getPropertyValueMap(Collection<O>, String, String)`
+**PS:** 相似的方法,还有 `CollectionsUtil.getPropertyValueSet(Collection<O>, String)` 以及 `CollectionsUtil.getPropertyValueMap(Collection<O>, String, String)`
 
 
 ## 2.不能不说的异常处理
 
-众所周知, JAVA 有 `checked exception` 和 `uncheckedException` 之分,也就是我们常说的 `RuntimeException`和 `Exception`
+众所周知,JAVA 有 `checked exception` 和 `uncheckedException` 之分,也就是我们常说的 `RuntimeException`和 `Exception`
+
 `checked exception`有其使用场景,但是我们日常开发过程中,并没有对他做特殊的代码处理 
 
-比如,大部分小伙伴的代码是这样的 
+比如,大部分小伙伴的代码是这样的:
 
 ```JAVA
 
@@ -126,11 +127,11 @@
 
 ```
 
-其实细究下来,上述代码是不合理的, 如果转换的时候出现了异常,这里就会发生数据没有转换过去的情况,
+其实细究下来,上述代码是**不合理**的, 如果转换的时候出现了异常,这里就会出现数据没有转换过去的情况,
 
-这理论上是 RuntimeException,但是 `org.apache.commons.beanutils.BeanUtils` 里面使用的是`Exception`, 所以小伙伴不能不`try... catch`一下,可以 catch有可能仅仅写了log记录,这有可能会出现逻辑问题`(本来需要抛出异常让事务回滚)`
+这理论上是 `RuntimeException`,但是 `org.apache.commons.beanutils.BeanUtils` 里面使用的是`Exception`, 所以小伙伴不能不`try... catch`一下,可是 catch 代码里面有可能仅仅写了log记录,这有可能会出现逻辑问题`(本来需要抛出异常让事务回滚)`
 
-这时可以使用  `com.feilong.core.bean.BeanUtil`
+这时可以使用 `com.feilong.core.bean.BeanUtil`
 
 ```JAVA
 
@@ -140,13 +141,13 @@
     }
 ```
 
-当然,如果你确定copy的对象相同属性名称的类型是一致的, 你可以使用 `PropertyUtil` ,可以有效的避免不必要的类型转换,提高效率
+当然,如果你确定copy的对象相同属性名称的`类型是一致`的, 你可以使用 `PropertyUtil` ,可以有效的避免不必要的类型转换,提高效率
 
-代码简介,而且内部包装成的是自定义的 `BeanOperationException`(`RuntimeException`),如果需要特殊处理,你依然可以 `try...catch...`
+代码简洁,而且内部包装成的是自定义的 `BeanOperationException`(`RuntimeException`),如果需要特殊处理,依然可以 `try...catch...`
 
 ## 3. 有丰富的javadoc
 
-调用方法的时候, 可以清晰的感知这个方法的 `作用`,`示例`,`说明点`,`参数`,`返回值`,`异常`等信息
+调用方法的时候,可以清晰的感知这个方法的 `作用`,`示例`,`说明点`,`参数`,`返回值`,`异常`等信息
 
 ![](http://i.imgur.com/DG9X6vp.png)
 
@@ -211,103 +212,103 @@
 
 ## 4. 每个方法均有完善的 junit test
 
-方法实现之后,有上述的javadoc 详细的描述这个方法的作用 特点,注意点等, 那么怎么证明你写的东西都是正确而胡编乱造的呢?
+> 方法实现之后,有上述的javadoc 详细的描述这个方法的作用 特点,注意点等, 那么怎么证明你写的东西都是正确而胡编乱造的呢?
 
-我们有详细的 junit 单元测试, 每次构建的时候,都会经过maven 的单元测试周期
+我们有详细的 `junit` 单元测试, 每次构建的时候,都会经过maven 的单元测试周期
 
 比如 `MapUtilGetSubMapTest`
 
 ```JAVA
 
-package com.feilong.core.util.maputiltest;
-
-import static java.util.Collections.emptyMap;
-import static org.hamcrest.Matchers.allOf;
-import static org.hamcrest.Matchers.hasEntry;
-import static org.hamcrest.Matchers.hasKey;
-import static org.hamcrest.Matchers.not;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThat;
-
-import java.util.HashMap;
-import java.util.Map;
-
-import org.junit.Test;
-
-import com.feilong.core.util.MapUtil;
-
-public class MapUtilGetSubMapTest{
-
-    /**
-     * Test get sub map.
-     */
-    @Test
-    public void testGetSubMap(){
-        Map<String, Integer> map = new HashMap<String, Integer>();
-        map.put("a", 3007);
-        map.put("b", 3001);
-        map.put("c", 3001);
-        map.put("d", 3003);
-        Map<String, Integer> subMap = MapUtil.getSubMap(map, "a", "c");
-        assertThat(subMap, allOf(hasEntry("a", 3007), hasEntry("c", 3001), not(hasKey("b")), not(hasKey("d"))));
-    }
-
-    /**
-     * Test get sub map 1.
-     */
-    @Test
-    public void testGetSubMap1(){
-        Map<String, Integer> map = new HashMap<String, Integer>();
-        map.put("a", 3007);
-        map.put("b", 3001);
-        map.put("c", 3001);
-        map.put("d", 3003);
-        Map<String, Integer> subMap = MapUtil.getSubMap(map, "a", "c", "f");
-        assertThat(subMap, allOf(hasEntry("a", 3007), hasEntry("c", 3001), not(hasKey("b")), not(hasKey("d"))));
-    }
-
-    /**
-     * Test get sub map null keys.
-     */
-    @Test
-    public void testGetSubMapNullKeys(){
-        Map<String, Integer> map = new HashMap<String, Integer>();
-        map.put("a", 3007);
-        map.put("b", 3001);
-        map.put("c", 3001);
-        map.put("d", 3003);
-        assertEquals(map, MapUtil.getSubMap(map, null));
-    }
-
-    /**
-     * Test get sub map empty keys.
-     */
-    @Test
-    public void testGetSubMapEmptyKeys(){
-        Map<String, Integer> map = new HashMap<String, Integer>();
-        map.put("a", 3007);
-        map.put("b", 3001);
-        map.put("c", 3001);
-        map.put("d", 3003);
-        assertEquals(map, MapUtil.getSubMap(map));
-    }
-
-    /**
-     * Test get sub map null map.
-     */
-    @Test
-    public void testGetSubMapNullMap(){
-        assertEquals(emptyMap(), MapUtil.getSubMap(null, "a", "c"));
-    }
-
-    /**
-     * Test get sub map empty map.
-     */
-    @Test
-    public void testGetSubMapEmptyMap(){
-        assertEquals(emptyMap(), MapUtil.getSubMap(new HashMap<>(), "a", "c"));
-        assertEquals(emptyMap(), MapUtil.getSubMap(emptyMap(), "a", "c"));
-    }
-}
+	package com.feilong.core.util.maputiltest;
+	
+	import static java.util.Collections.emptyMap;
+	import static org.hamcrest.Matchers.allOf;
+	import static org.hamcrest.Matchers.hasEntry;
+	import static org.hamcrest.Matchers.hasKey;
+	import static org.hamcrest.Matchers.not;
+	import static org.junit.Assert.assertEquals;
+	import static org.junit.Assert.assertThat;
+	
+	import java.util.HashMap;
+	import java.util.Map;
+	
+	import org.junit.Test;
+	
+	import com.feilong.core.util.MapUtil;
+	
+	public class MapUtilGetSubMapTest{
+	
+	    /**
+	     * Test get sub map.
+	     */
+	    @Test
+	    public void testGetSubMap(){
+	        Map<String, Integer> map = new HashMap<String, Integer>();
+	        map.put("a", 3007);
+	        map.put("b", 3001);
+	        map.put("c", 3001);
+	        map.put("d", 3003);
+	        Map<String, Integer> subMap = MapUtil.getSubMap(map, "a", "c");
+	        assertThat(subMap, allOf(hasEntry("a", 3007), hasEntry("c", 3001), not(hasKey("b")), not(hasKey("d"))));
+	    }
+	
+	    /**
+	     * Test get sub map 1.
+	     */
+	    @Test
+	    public void testGetSubMap1(){
+	        Map<String, Integer> map = new HashMap<String, Integer>();
+	        map.put("a", 3007);
+	        map.put("b", 3001);
+	        map.put("c", 3001);
+	        map.put("d", 3003);
+	        Map<String, Integer> subMap = MapUtil.getSubMap(map, "a", "c", "f");
+	        assertThat(subMap, allOf(hasEntry("a", 3007), hasEntry("c", 3001), not(hasKey("b")), not(hasKey("d"))));
+	    }
+	
+	    /**
+	     * Test get sub map null keys.
+	     */
+	    @Test
+	    public void testGetSubMapNullKeys(){
+	        Map<String, Integer> map = new HashMap<String, Integer>();
+	        map.put("a", 3007);
+	        map.put("b", 3001);
+	        map.put("c", 3001);
+	        map.put("d", 3003);
+	        assertEquals(map, MapUtil.getSubMap(map, null));
+	    }
+	
+	    /**
+	     * Test get sub map empty keys.
+	     */
+	    @Test
+	    public void testGetSubMapEmptyKeys(){
+	        Map<String, Integer> map = new HashMap<String, Integer>();
+	        map.put("a", 3007);
+	        map.put("b", 3001);
+	        map.put("c", 3001);
+	        map.put("d", 3003);
+	        assertEquals(map, MapUtil.getSubMap(map));
+	    }
+	
+	    /**
+	     * Test get sub map null map.
+	     */
+	    @Test
+	    public void testGetSubMapNullMap(){
+	        assertEquals(emptyMap(), MapUtil.getSubMap(null, "a", "c"));
+	    }
+	
+	    /**
+	     * Test get sub map empty map.
+	     */
+	    @Test
+	    public void testGetSubMapEmptyMap(){
+	        assertEquals(emptyMap(), MapUtil.getSubMap(new HashMap<>(), "a", "c"));
+	        assertEquals(emptyMap(), MapUtil.getSubMap(emptyMap(), "a", "c"));
+	    }
+	}
 
 ```

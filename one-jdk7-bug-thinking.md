@@ -1,6 +1,5 @@
 一个JDK7的四舍五入的bug引发的思考
 
-
 ## 1.背景:
 
 今天我的 [feilong-core](https://github.com/venusdrogon/feilong-core "feilong-core") 项目使用 `jdk8` 进行`maven install` 的时候,有一个测试类报错, 但是原先使用`jdk7` 进行`maven install`的时候却是正常通过,

@@ -1,5 +1,3 @@
-
-
 <table>
 	<tr>
 		<td>使用前</td>
@@ -8,18 +6,18 @@
 
 	<tr>
 		<td>
-			```JAVA
-			
-				List<Long> itemIds = new ArrayList<Long>();
-				itemIds.add(itemId);
-				
-				sdkItemManager.findItemImageByItemIds(itemIds, null);
-			```
+```JAVA
+
+	List<Long> itemIds = new ArrayList<Long>();
+	itemIds.add(itemId);
+	
+	sdkItemManager.findItemImageByItemIds(itemIds, null);
+```
 		</td>
 		<td>
-				```JAVA
-					sdkItemManager.findItemImageByItemIds(ConvertUtil.toList(itemId), null);
-				```
+```JAVA
+	sdkItemManager.findItemImageByItemIds(ConvertUtil.toList(itemId), null);
+```
 		</td>
 	</tr>
 

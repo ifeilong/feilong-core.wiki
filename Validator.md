@@ -85,3 +85,18 @@ Type 			| 判断依据
 `double[]`		| 判断`length==0`
 
 该类同时还提供  `Validator.isNotNullOrEmpty(Object)`方法,判断对象是否不为Null或者Empty
+
+
+
+= Introduction to AsciiDoc
+Doc Writer <doc@example.com>
+
+A preface about http://asciidoc.org[AsciiDoc].
+
+== First Section
+
+* item 1
+* item 2
+
+[source,ruby]
+puts "Hello, World!"

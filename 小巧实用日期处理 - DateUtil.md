@@ -1,0 +1,186 @@
+考虑到Java本身对日期时间的支持有限，并且Date和Calendar对象的并存导致各种方法使用混乱和复杂，故使用此工具类做了封装。这其中的封装主要是日期和字符串之间的转换，以及提供对日期的定位（一个月前等等）。
+
+主要由下面四部分组成
+
+![输入图片说明](https://static.oschina.net/uploads/img/201611/19015645_ZEBP.png "在这里输入图片标题")
+
+我们先来看出镜率最高的两个转换的方法 `DateUtil.toString(Date, String)` , `DateUtil.toDate(String, String...)`
+
+## 1.DateUtil.toString(Date, String) 方法 
+
+这就是我们常用来做 Date类型转成 字符串类型的方法
+通常我们会这么写
+
+```JAVA
+SimpleDateFormat sf = new SimpleDateFormat("ddMMyyyy");
+String birth = sf.format(date);
+```
+
+如果有小伙伴 一不小心 把 `SimpleDateFormat sf` 声明成类的变量,在并发的情况下,可能会出现异常,参见 [SimpleDateFormat在多线程下不安全](http://newslxw.iteye.com/blog/1114851) 
+
+此时你可以直接使用:
+
+示例:
+
+```JAVA
+DateUtil.toString(Tue Oct 16 23:49:21 CST 2012,DatePattern.COMMON_DATE_AND_TIME_WITH_MILLISECOND) 
+```
+
+结果:
+
+```JAVA
+2012-10-16 23:49:21.525
+``` 
+
+## 2.DateUtil.toDate(String, String...) 方法
+与 `DateUtil.toString(Date, String)` 相反的,就是将字符串转成 Date 格式
+
+将时间字符串 dateString 使用一个或者多个不同的 datePattern 模式按照顺序转换成date类型. 
+经常我们会看到小伙伴写出下面的代码:
+
+```JAVA
+SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+Date publishTimeDate = null;
+try{
+    publishTimeDate = format.parse(publishTime);
+}catch (ParseException e1){
+    e1.printStackTrace();
+}
+```
+
+可以看到直接使用 `SimpleDateFormat` 来写代码的话, 代码行数较多,并且还需要自行处理 `ParseException` checkedException异常, 而且catch里面一般都是写的都是无用代码
+此时你可以一行代码搞定:
+
+```JAVA
+Date publishTimeDate = DateUtil.toDate(publishTime, DatePattern.COMMON_DATE_AND_TIME_WITHOUT_SECOND);
+```
+
+该方法,如果转换有异常,会将  `ParseException` 转成 `IllegalArgumentException` 返回,是 `UnCheckedException异常` ,非强行要求捕获处理
+
+**示例:**
+
+```JAVA
+DateUtil.toDate("2016-02-33", DatePattern.COMMON_DATE)                   = 2016-03-04
+DateUtil.toDate("2016-06-28T01:21:12-0800", "yyyy-MM-dd'T'HH:mm:ssZ")    = 2016-06-28 17:21:12
+DateUtil.toDate("2016-06-28T01:21:12+0800", "yyyy-MM-dd'T'HH:mm:ssZ")    = 2016-06-28 01:21:12
+```
+ 
+**注意:**
+- 转换的时候,使用日历的`宽松模式`,参见 `java.text.DateFormat.setLenient(boolean)`,即支持传入`"2016-02-33"`,会转换成 `2016-03-04` 
+- 如果能解析所有的字符串,那么视为成功 
+- 如果没有任何的模式匹配,将会抛出异常
+
+
+## 综合运用:
+
+下面代码 `美化` 前
+
+```JAVA
+    // 判断是否支持当日达和COD
+    private void judgeDelivery(Long areaCode,DefaultReturnResult defaultReturnResult){
+        boolean flag = false;
+        DeliveryArea area = deliveryareaManager.findEnableDeliveryAreaByCode(areaCode + "");
+        DeliveryAreaViewCommand areaViewCommand = (DeliveryAreaViewCommand) ConvertUtils.convertTwoObject(new DeliveryAreaViewCommand(), area);
+        if (Validator.isNotNullOrEmpty(area)){
+            AreaDeliveryMode areaMode = areaModeManager.findAreaDeliveryModeByAreaId(area.getId());
+            if (null != areaMode){
+                areaViewCommand = (DeliveryAreaViewCommand) ConvertUtils.convertTwoObject(areaViewCommand, areaMode);
+                defaultReturnResult.setReturnObject(areaMode);
+                DateFormat df = new SimpleDateFormat("HH:mm:ss");
+                Date now = new Date();
+                try{
+                    now = df.parse(df.format(now));
+                    if (areaViewCommand.getFirstDayDelivery().equals(AreaDeliveryMode.YES) && Validator.isNotNullOrEmpty(areaViewCommand.getFirstDeliveryStartTime()) && Validator.isNotNullOrEmpty(areaViewCommand.getFirstDeliveryEndTime())){
+                        // 时间是否允许
+                        now = df.parse(df.format(now));
+                        flag = (now.before(df.parse(areaMode.getFirstDeliveryEndTime()))) && (now.after(df.parse(areaMode.getFirstDeliveryStartTime())));
+                        defaultReturnResult.setResult(flag);
+
+                    }
+
+                    // 是否支持次日达
+                    if (areaMode.getSecondDayDelivery().equals(AreaDeliveryMode.YES) && Validator.isNotNullOrEmpty(areaMode.getSecondDeliveryStartTime()) && Validator.isNotNullOrEmpty(areaMode.getSecondDeliveryEndTime())){
+                        // 时间是否允许
+                        now = df.parse(df.format(now));
+                        flag = (now.before(df.parse(areaMode.getSecondDeliveryEndTime()))) && (now.after(df.parse(areaMode.getSecondDeliveryStartTime())));
+                        defaultReturnResult.setResult(flag);
+                    }
+
+                    if (areaMode.getThirdDayDelivery().equals(AreaDeliveryMode.YES) && Validator.isNotNullOrEmpty(areaMode.getThirdDeliveryStartTime()) && Validator.isNotNullOrEmpty(areaMode.getThirdDeliveryEndTime())){
+                        // 时间是否允许
+                        flag = (now.before(df.parse(areaMode.getSecondDeliveryEndTime()))) && (now.after(df.parse(areaMode.getSecondDeliveryStartTime())));
+                        defaultReturnResult.setResult(flag);
+                    }
+                    defaultReturnResult.setReturnObject(areaViewCommand);
+                }catch (ParseException e){
+                    LOGGER.error("DateFormat Format ERROR !", e);
+                }
+            }else{
+                defaultReturnResult.setResult(false);
+                defaultReturnResult.setStatusCode("deliveryArea.has.not.areamode");
+            }
+        }else{
+            defaultReturnResult.setResult(false);
+            defaultReturnResult.setStatusCode("deliveryArea.not.exist");
+        }
+    }
+
+```
+
+**美化后:**
+
+
+```JAVA
+    // 判断是否支持当日达和COD
+    private void judgeDelivery(Long areaCode,DefaultReturnResult defaultReturnResult){
+        DeliveryArea deliveryArea = deliveryareaManager.findEnableDeliveryAreaByCode(areaCode + "");
+        if (isNullOrEmpty(deliveryArea)){
+            defaultReturnResult.setResult(false);
+            defaultReturnResult.setStatusCode("deliveryArea.not.exist");
+            return;
+        }
+
+        //************************************************************************
+        DeliveryAreaViewCommand deliveryAreaViewCommand = (DeliveryAreaViewCommand) ConvertUtils.convertTwoObject(new DeliveryAreaViewCommand(), deliveryArea);
+        AreaDeliveryMode areaDeliveryMode = areaModeManager.findAreaDeliveryModeByAreaId(deliveryArea.getId());
+        if (isNullOrEmpty(areaDeliveryMode)){
+            defaultReturnResult.setResult(false);
+            defaultReturnResult.setStatusCode("deliveryArea.has.not.areamode");
+            return;
+        }
+
+        //************************************************************************
+        deliveryAreaViewCommand = (DeliveryAreaViewCommand) ConvertUtils.convertTwoObject(deliveryAreaViewCommand, areaDeliveryMode);
+        Date now = toDate(DateUtil.toString(new Date(), COMMON_TIME), COMMON_TIME);
+
+        boolean flag = false;
+        //************************************************************************************************
+
+        String firstDeliveryStartTime = deliveryAreaViewCommand.getFirstDeliveryStartTime();
+        String firstDeliveryEndTime = deliveryAreaViewCommand.getFirstDeliveryEndTime();
+        if (YES.equals(deliveryAreaViewCommand.getFirstDayDelivery()) && isNotNullOrEmpty(firstDeliveryStartTime) && isNotNullOrEmpty(firstDeliveryEndTime)){
+            // 时间是否允许
+            flag = DateUtil.isInTime(now, toDate(areaDeliveryMode.getFirstDeliveryStartTime(), COMMON_TIME), toDate(areaDeliveryMode.getFirstDeliveryEndTime(), COMMON_TIME));
+        }
+
+        // 是否支持次日达
+        String secondDeliveryEndTime = areaDeliveryMode.getSecondDeliveryEndTime();
+        String secondDeliveryStartTime = areaDeliveryMode.getSecondDeliveryStartTime();
+        if (YES.equals(areaDeliveryMode.getSecondDayDelivery()) && isNotNullOrEmpty(secondDeliveryStartTime) && isNotNullOrEmpty(secondDeliveryEndTime)){
+            // 时间是否允许
+            flag = DateUtil.isInTime(now, toDate(secondDeliveryStartTime, COMMON_TIME), toDate(secondDeliveryEndTime, COMMON_TIME));
+        }
+
+        String thirdDeliveryStartTime = areaDeliveryMode.getThirdDeliveryStartTime();
+        String thirdDeliveryEndTime = areaDeliveryMode.getThirdDeliveryEndTime();
+        if (YES.equals(areaDeliveryMode.getThirdDayDelivery()) && isNotNullOrEmpty(thirdDeliveryStartTime) && isNotNullOrEmpty(thirdDeliveryEndTime)){
+            // 时间是否允许
+            flag = DateUtil.isInTime(now, toDate(secondDeliveryStartTime, COMMON_TIME), toDate(secondDeliveryEndTime, COMMON_TIME));
+        }
+
+        //************************************************************************************************
+        defaultReturnResult.setResult(flag);
+        defaultReturnResult.setReturnObject(deliveryAreaViewCommand);
+    }
+
+```

@@ -2,7 +2,7 @@
 
 主要由下面四部分组成
 
-![输入图片说明](https://static.oschina.net/uploads/img/201611/19015645_ZEBP.png "在这里输入图片标题")
+![输入图片说明](https://static.oschina.net/uploads/img/201611/19015645_ZEBP.png)
 
 我们先来看出镜率最高的两个转换的方法 `DateUtil.toString(Date, String)` , `DateUtil.toDate(String, String...)`
 
@@ -16,7 +16,7 @@ SimpleDateFormat sf = new SimpleDateFormat("ddMMyyyy");
 String birth = sf.format(date);
 ```
 
-如果有小伙伴 一不小心 把 `SimpleDateFormat sf` 声明成类的变量,在并发的情况下,可能会出现异常,参见 [SimpleDateFormat在多线程下不安全](http://newslxw.iteye.com/blog/1114851) 
+如果有小伙伴一不小心把 `SimpleDateFormat sf` 声明成类的变量,在并发的情况下,可能会出现异常,参见 [SimpleDateFormat在多线程下不安全](http://newslxw.iteye.com/blog/1114851) 
 
 此时你可以直接使用:
 
@@ -70,8 +70,65 @@ DateUtil.toDate("2016-06-28T01:21:12+0800", "yyyy-MM-dd'T'HH:mm:ssZ")    = 2016-
 - 如果能解析所有的字符串,那么视为成功 
 - 如果没有任何的模式匹配,将会抛出异常
 
+下面出场的是经常会用作报表数据统计的方法获得 今天00:00:00,这个月第一天,这个星期第一天,今年第一天
 
-## 综合运用:
+## 3. 用作数据统计
+
+方法 | Description 
+:---- | :---------
+DateUtil.getFirstDateOfThisDay(Date) |  获得指定日期 date的 `00:00:00.000`时间. 
+DateUtil.getFirstDateOfThisMonth(Date) | 获得指定日期date`所在月`的第一天,`00:00:00.000`到毫秒. 
+DateUtil.getFirstDateOfThisWeek(Date) |  获得指定日期 date `所在的星期`第一天(周日) `00:00:00.000` 到毫秒. 
+DateUtil.getFirstDateOfThisYear(Date) | 获得指定日期date`所在年的第一天`,`00:00:00.000` 到毫秒. 
+DateUtil.getLastDateOfThisDay(Date) | 获得指定日期 date的 `23:59:59.999`时间.  
+DateUtil.getLastDateOfThisMonth(Date) | 获得指定日期date`所在月的最后一天`,`23:59:59.999` 到毫秒. 
+DateUtil.getLastDateOfThisWeek(Date) | 获得指定日期`所在星期的最后一天`(周六) `23:59:59.999` 到毫秒. 
+DateUtil.getLastDateOfThisYear(Date) | 获得指定日期date`所在年的最后一天` `23:59:59.999` 到毫秒. 
+
+## 4. 取到date某个时间属性
+
+方法 | Description 
+:---- | :---------
+DateUtil.getYear(Date) | 获得指定日期 date中的年份. 
+DateUtil.getMonth(Date) | 获得指定日期 date中的月份 (已经+1处理). 
+DateUtil.getWeekOfYear(Date) | 获得指定日期所在星期的最后一天(周六) `23:59:59.999` 到毫秒. 
+DateUtil.getDayOfYear(Date) |  获得指定日期 date是当年中的第几天. 
+DateUtil.getDayOfMonth(Date) |  获得指定日期 date是当前月的几号. 
+DateUtil.getDayOfWeek(Date) | 获得指定日期date在当前星期是星期几. 
+DateUtil.getHourOfDay(Date) | 获得指定日期date中的小时(24小时制). 
+DateUtil.getHourOfYear(Date) | 获得指定日期date在它一年中的小时数. 
+DateUtil.getMinute(Date) | 获得指定日期date中的分钟. 
+DateUtil.getSecond(Date) | 获得指定日期date中的秒. 
+DateUtil.getSecondOfDay(Date) | 获得指定日期date在当天中的秒数,最大值86400. 
+DateUtil.getSecondOfHour(Date) | 获得指定日期date在当前小时中的秒数,最大值3600. 
+DateUtil.getTime(Date) | 返回自 `1970年1月1 日 00:00:00 GMT` 以来,此 Date 对象表示的毫秒数. 
+
+## 5. 时间运算
+
+方法 | Description 
+:---- | :---------
+DateUtil.addYear(Date, int) | 指定日期 date,加减年份. 
+DateUtil.addMonth(Date, int) | 指定日期 date加减月份. 
+DateUtil.addWeek(Date, int) | 指定日期 date加减星期 . 
+DateUtil.addDay(Date, int) |  指定日期 date加减天数. 
+DateUtil.addHour(Date, int) |  指定日期 date加减小时. 
+DateUtil.addMinute(Date, int) | 指定日期 date加减分钟. 
+DateUtil.addSecond(Date, int) | 指定日期 date加减秒. 
+DateUtil.addMillisecond(Date, int) | 指定日期 date加减毫秒. 
+
+## 6. 时间比较
+
+方法 | Description 
+:---- | :---------
+DateUtil.isEquals(Date, Date, String) | 在相同格式下 datePattern,将两个日期转成字符串判断是否相等. 
+DateUtil.isInTime(Date, Date, Date) | 判断指定日期 date 是否在 beginDate 和 endDate两个时间之间.  
+DateUtil.isBefore(Date, Date) |  判断指定日期 date是否 在 whenDate时间之前. 
+DateUtil.isAfter(Date, Date) | 判断指定日期 date是否在 whenDate时间之后. 
+
+## 7. DateUtil.isLeapYear(int)
+判断指定年 year 是否为闰年
+
+## 8. 综合运用:
 
 下面代码 `美化` 前
 

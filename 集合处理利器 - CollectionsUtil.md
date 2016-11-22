@@ -30,7 +30,7 @@ CollectionsUtil.**addIgnoreNullOrEmpty**(Collection<T>, T) | 添加 element元�
 ```
  
  
-可以重构成: 
+**可以重构成: **
 ```JAVA
  private Set<String> getItemComboIds(List<ShoppingCartLineCommand> lines){
      if (isNullOrEmpty(lines)){
@@ -61,7 +61,7 @@ CollectionsUtil.**addIgnoreNullOrEmpty**(Collection<T>, T) | 添加 element元�
  return dataList;
 ``` 
  
-可以重构成: 
+**可以重构成: **
 
 ```JAVA 
  List<Object[]> dataList = new ArrayList<>();
@@ -158,7 +158,7 @@ CollectionsUtil.**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配predicat
  LOGGER.debug(JsonUtil.format(user));
 ```
 
-返回: 
+**返回: **
 
 ```JSON
  {
@@ -173,7 +173,7 @@ CollectionsUtil.**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配predicat
 :---- | :---------
 CollectionsUtil.**indexOf**(List<O>, String, V) | 在list中,查找第一个属性 propertyName 值是指定值 propertyValue 对象的索引位置. 
 
-示例:
+**示例:**
 
 ```JAVA
  List<User> list = new ArrayList<>();
@@ -217,7 +217,7 @@ String[] array = { "刘备", "关羽" };
 LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", array)));
 ```
  
-返回: 
+**返回: **
 
 ```JSON
        [{
@@ -251,7 +251,7 @@ propertyValueList.add("刘备");
 LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", propertyValueList)));
 ```
  
-返回: 
+**返回: **
 
 ```JSON
     [{
@@ -281,7 +281,7 @@ list.add(3L);
 LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, new EqualPredicate<Long>(1L))));
 ```
  
-返回: 
+**返回: **
 
 ```JSON
 [1,1]
@@ -298,7 +298,7 @@ List<Integer> select = CollectionsUtil.select(toList(1, 5, 10, 30, 55, 88, 1, 12
 LOGGER.debug(JsonUtil.format(select, 0, 0));
 ```
  
-返回: 
+**返回: **
 
 ```JSON
  [30,55,88,12]
@@ -316,7 +316,7 @@ CollectionsUtil.**selectRejected**(Collection<O>, Predicate<O>) | 循环 objectC
 
 循环 `objectCollection`,获得元素 bean 的 propertyName 属性值都不在 propertyValues 时候的list. 
 
-示例:
+**示例:**
 场景: 查询name 不是刘备 也不是张飞的 User list元素 
 
 ```JAVA
@@ -330,7 +330,7 @@ LOGGER.info(JsonUtil.format(selectRejected));
 ```
  
  
-返回: 
+**返回: **
 ```JSON
 [{
 "age": 24,
@@ -373,7 +373,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 **说明:**
 - 和该方法正好相反的是 select(Collection, Predicate) 
 
-示例:
+**示例:**
 场景: 从list中查找不等于1的元素 
 
 ```JAVA
@@ -381,7 +381,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
  CollectionsUtil.selectRejected(list, new EqualPredicate<Long>(1L))
 ```
  
-返回: 
+**返回: **
 ```JSON
  2L, 3L
 ```
@@ -413,7 +413,7 @@ CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 
 
 ```
  
-返回: 
+**返回: **
 
 ```JSON
  [2,5,5]
@@ -426,7 +426,7 @@ CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 
 
 返回的是 LinkedHashSet,顺序是参数 objectCollection 元素的顺序 
 
-示例:
+**示例:**
 
 ```JAVA
  List<User> list = new ArrayList<>();
@@ -438,7 +438,7 @@ CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 
 
 ```
  
-返回: 
+**返回: **
 
 ```JSON
  [2,5]
@@ -645,7 +645,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 
 ```
  
-返回: 
+**返回: **
 
 ```JSON
     {
@@ -729,7 +729,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
  LOGGER.debug(JsonUtil.format(map));
 ```
  
-返回:
+**返回:**
 
 ```JSON 
     {
@@ -790,7 +790,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 
 ```
  
-返回: 
+**返回: **
 
 ```JSON
  {
@@ -819,12 +819,12 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
 
 从 `objectCollection`中 删除removeElement (原集合对象不变). 
 
-说明:
+**说明:**
 
 - 返回剩余的集合 (原集合对象不变),这个方法非常有用,如果你不想修改 collection的话,不能调用 collection.remove(removeElement);. 
 - 底层实现是调用的 ListUtils.removeAll(Collection, Collection),将不是removeElement 的元素加入到新的list返回. 
-- 
-示例:
+
+**示例:**
 
 ```JAVA
  List<String> list = new ArrayList<>();
@@ -836,7 +836,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
  LOGGER.info(JsonUtil.format(CollectionsUtil.remove(list, "feilong2")));
 ```
  
-返回: 
+**返回: **
 ```JSON
  ["xinge","feilong1"]
 ```
@@ -846,7 +846,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
  LOGGER.info(JsonUtil.format(list));
 ```
  
-输出 : 
+**输出 : **
 ```JSON
  ["xinge","feilong1","feilong2","feilong2"]
 ```
@@ -859,7 +859,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
 - 返回剩余的集合 (原集合对象objectCollection不变),如果你不想修改 objectCollection的话,不能直接调用 collection.removeAll(remove);,这个方法非常有用. 
 - 底层实现是调用的 `ListUtils.removeAll(Collection, Collection)`,将不是removeElement的元素加入到新的list返回.
  
-示例:
+**示例:**
 场景: 从list中删除 "feilong2","feilong1"元素 
 
 ```JAVA
@@ -867,7 +867,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
  List<String> removeList = CollectionsUtil.removeAll(list, toList("feilong2", "feilong1"));
 ```
  
-返回: 
+**返回: **
 ```JSON
  ["xinge"]
 ```
@@ -892,7 +892,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
  LOGGER.info(JsonUtil.format(removeAll));
 ```
  
-返回: 
+**返回: **
 
 ```JSON
  [{
@@ -959,7 +959,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
 
 去重,返回没有重复元素的新list (原集合对象不变). 
 
-示例:
+**示例:**
 
 ```JAVA
  List<String> list = new ArrayList<>();
@@ -993,7 +993,7 @@ CollectionsUtil.**collect**(Iterator<O>, Transformer<? super O, ? extends T>)| �
 
 循环 `inputIterable`,将每个元素使用 `transformer` 转换成新的对象,返回新的list. 
 
-示例:
+**示例:**
 
 ```JAVA
  
@@ -1008,7 +1008,7 @@ CollectionsUtil.**collect**(Iterator<O>, Transformer<? super O, ? extends T>)| �
  LOGGER.info(JsonUtil.format(collect, 0, 0));
 ```
  
-返回: 
+**返回: **
 
 ```JSON
  [null,null,null,null]
@@ -1018,7 +1018,7 @@ CollectionsUtil.**collect**(Iterator<O>, Transformer<? super O, ? extends T>)| �
 - 比如购物车功能,有游客购物车CookieShoppingCartLine以及内存购物车对象 ShoppingCartLineCommand,两个数据结构部分元素相同,
 - 用户登陆需要把cookie中的购物车转成内存购物车ShoppingCartLineCommand list,这时我们可以先创建ToShoppingCartLineCommandTransformer 
 
-代码示例: 
+**代码示例: **
 
 ```JAVA
  class ToShoppingCartLineCommandTransformer implements Transformer<CookieShoppingCartLine, ShoppingCartLineCommand>{

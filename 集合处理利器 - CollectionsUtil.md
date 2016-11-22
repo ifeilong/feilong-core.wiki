@@ -8,10 +8,10 @@
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**addAllIgnoreNull**(Collection<O>, Iterable<? extends O>) | 添加所有的Iterable元素到指定的objectCollection,如果 iterable是null将忽略. 
-CollectionsUtil.**addIgnoreNullOrEmpty**(Collection<T>, T) | 添加 element元素到指定的objectCollection,如果 element 是null或者 empty将忽略. 
+**addAllIgnoreNull**(Collection<O>, Iterable<? extends O>) | 添加所有的Iterable元素到指定的objectCollection,如果 iterable是null将忽略. 
+**addIgnoreNullOrEmpty**(Collection<T>, T) | 添加 element元素到指定的objectCollection,如果 element 是null或者 empty将忽略. 
 
-### 1.1 CollectionsUtil.**addAllIgnoreNull**(Collection<O>, Iterable<? extends O>)
+### 1.1 **addAllIgnoreNull**(Collection<O>, Iterable<? extends O>)
 
 对于以下代码: 
 
@@ -46,7 +46,7 @@ CollectionsUtil.**addIgnoreNullOrEmpty**(Collection<T>, T) | 添加 element元�
  
 重构之后,方法的复杂度会更小,阅读性更高 
 
-### 1.2 CollectionsUtil.**addIgnoreNullOrEmpty**(Collection<T>, T) 
+### 1.2 **addIgnoreNullOrEmpty**(Collection<T>, T) 
 
 对于以下代码: 
 
@@ -78,10 +78,10 @@ CollectionsUtil.**addIgnoreNullOrEmpty**(Collection<T>, T) | 添加 element元�
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**find**(Iterable<O>, String, V) | 找到 iterable中,第一个 propertyName属性名称值是 propertyValue 的对应元素. 
-CollectionsUtil.**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配predicate 的第一个元素并返回. 
+**find**(Iterable<O>, String, V) | 找到 iterable中,第一个 propertyName属性名称值是 propertyValue 的对应元素. 
+**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配predicate 的第一个元素并返回. 
 
-### 2.1  CollectionsUtil.find(Iterable<O>, String, V)
+### 2.1 find(Iterable<O>, String, V)
 
 比如以下代码:
 
@@ -136,8 +136,7 @@ CollectionsUtil.**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配predicat
 
 只需要14行代码,而且可阅读性更高
 
-
-### 2.2 CollectionsUtil.find(Iterable<O>, Predicate<O>)
+### 2.2 find(Iterable<O>, Predicate<O>)
 
 场景: 从list中查找`name是 关羽`,并且 `age等于30`的User对象 
 
@@ -171,7 +170,7 @@ CollectionsUtil.**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配predicat
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**indexOf**(List<O>, String, V) | 在list中,查找第一个属性 propertyName 值是指定值 propertyValue 对象的索引位置. 
+**indexOf**(List<O>, String, V) | 在list中,查找第一个属性 propertyName 值是指定值 propertyValue 对象的索引位置. 
 
 **示例:**
 
@@ -194,11 +193,11 @@ CollectionsUtil.**indexOf**(List<O>, String, V) | 在list中,查找第一个属�
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**select**(Collection<O>, String, V...) | 循环 objectCollection,获得元素 bean的 propertyName的值,判断是否在propertyValues 数组中;如果在,将该对象存入list中返回. 
-CollectionsUtil.**select**(Collection<O>, String, Collection<V>) | 循环 objectCollection,获得元素 bean 的propertyName的值,判断是否在propertyValueList 集合中;如果在,将该对象存入list中返回. 
-CollectionsUtil.**select**(Collection<O>, Predicate<O>) |  按照指定的 Predicate,返回查询出来的集合. 
+**select**(Collection<O>, String, V...) | 循环 objectCollection,获得元素 bean的 propertyName的值,判断是否在propertyValues 数组中;如果在,将该对象存入list中返回. 
+**select**(Collection<O>, String, Collection<V>) | 循环 objectCollection,获得元素 bean 的propertyName的值,判断是否在propertyValueList 集合中;如果在,将该对象存入list中返回. 
+**select**(Collection<O>, Predicate<O>) |  按照指定的 Predicate,返回查询出来的集合. 
 
-### 4.1 CollectionsUtil.select(Collection<O>, String, V...)
+### 4.1 select(Collection<O>, String, V...)
 
 循环 `objectCollection`,获得元素 bean的 propertyName的值,判断是否在propertyValues 数组中;如果在,将该对象存入list中返回. 
 
@@ -229,7 +228,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", array)));
        }]
 ```
  
-### 4.2 CollectionsUtil.select(Collection<O>, String, Collection<V>)
+### 4.2 select(Collection<O>, String, Collection<V>)
 循环 `objectCollection`,获得元素 bean 的propertyName的值,判断是否在propertyValueList 集合中;如果在,将该对象存入list中返回. 
 
 **说明:**
@@ -263,7 +262,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", propertyValueLi
      }]
 ```
 
-### 4.3 CollectionsUtil.select(Collection<O>, Predicate<O>)
+### 4.3 select(Collection<O>, Predicate<O>)
 按照指定的 `Predicate`,返回查询出来的集合. 
 
 **说明:**
@@ -308,11 +307,11 @@ LOGGER.debug(JsonUtil.format(select, 0, 0));
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**selectRejected**(Collection<O>, String, V...) |  循环 objectCollection,获得元素 bean 的 propertyName 属性值都不在 propertyValues 时候的list. 
-CollectionsUtil.**selectRejected**(Collection<O>, String, Collection<V>) | 循环 objectCollection,获得元素 bean 的 propertyName的值,判断是否不在propertyValueList 集合中;如果不在,将该对象存入list中返回. 
-CollectionsUtil.**selectRejected**(Collection<O>, Predicate<O>) | 循环 objectCollection,获得元素 bean,判断是否不匹配predicate,如果不匹配 ,将该对象存入list中返回. 
+**selectRejected**(Collection<O>, String, V...) |  循环 objectCollection,获得元素 bean 的 propertyName 属性值都不在 propertyValues 时候的list. 
+**selectRejected**(Collection<O>, String, Collection<V>) | 循环 objectCollection,获得元素 bean 的 propertyName的值,判断是否不在propertyValueList 集合中;如果不在,将该对象存入list中返回. 
+**selectRejected**(Collection<O>, Predicate<O>) | 循环 objectCollection,获得元素 bean,判断是否不匹配predicate,如果不匹配 ,将该对象存入list中返回. 
 
-### 5.1 CollectionsUtil.selectRejected(Collection<O>, String, V...)
+### 5.1 selectRejected(Collection<O>, String, V...)
 
 循环 `objectCollection`,获得元素 bean 的 propertyName 属性值都不在 propertyValues 时候的list. 
 
@@ -329,7 +328,6 @@ List<User> selectRejected = CollectionsUtil.selectRejected(list, "name", "刘备
 LOGGER.info(JsonUtil.format(selectRejected));
 ```
  
- 
 **返回: **
 ```JSON
 [{
@@ -338,7 +336,7 @@ LOGGER.info(JsonUtil.format(selectRejected));
 }]
 ```
 
-### 5.2 CollectionsUtil.selectRejected(Collection<O>, String, Collection<V>)
+### 5.2 selectRejected(Collection<O>, String, Collection<V>)
 
 循环 `objectCollection`,获得元素 bean 的 propertyName的值,判断是否不在propertyValueList 集合中;如果不在,将该对象存入list中返回. 
 
@@ -366,7 +364,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
  }]
 ```
  
-### 5.3 CollectionsUtil.selectRejected(Collection<O>, Predicate<O>)
+### 5.3 selectRejected(Collection<O>, Predicate<O>)
 
 循环 objectCollection,获得元素 bean,判断是否不匹配predicate,如果不匹配 ,将该对象存入list中返回. 
 
@@ -390,11 +388,11 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**getPropertyValueList**(Collection<O>, String) |  循环集合 objectCollection,取到对象指定的属性 propertyName的值,拼成List(ArrayList). 
-CollectionsUtil.**getPropertyValueSet**(Collection<O>, String)| 解析迭代集合 objectCollection ,取到对象指定的属性 propertyName的值,拼成Set(LinkedHashSet). 
-CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 objectCollection ,以 keyPropertyName属性值为key, valuePropertyName属性值为value,组成map返回. 
+**getPropertyValueList**(Collection<O>, String) |  循环集合 objectCollection,取到对象指定的属性 propertyName的值,拼成List(ArrayList). 
+**getPropertyValueSet**(Collection<O>, String)| 解析迭代集合 objectCollection ,取到对象指定的属性 propertyName的值,拼成Set(LinkedHashSet). 
+**getPropertyValueMap**(Collection<O>, String, String) | 循环 objectCollection ,以 keyPropertyName属性值为key, valuePropertyName属性值为value,组成map返回. 
 
-### 6.1 CollectionsUtil.getPropertyValueList(Collection<O>, String)
+### 6.1 getPropertyValueList(Collection<O>, String)
 
 循环集合 `objectCollection`,取到对象指定的属性 propertyName的值,拼成List(ArrayList). 
 
@@ -419,7 +417,7 @@ CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 
  [2,5,5]
 ```
 
-### 6.2 CollectionsUtil.getPropertyValueSet(Collection<O>, String)
+### 6.2 getPropertyValueSet(Collection<O>, String)
 解析迭代集合 `objectCollection` ,取到对象指定的属性 propertyName的值,拼成Set(LinkedHashSet). 
 
 **说明:**
@@ -435,7 +433,6 @@ CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 
  list.add(new User(5L));
  
  LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueSet(list, "id")));
-
 ```
  
 **返回: **
@@ -444,7 +441,7 @@ CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 
  [2,5]
 ```
 
-### 6.3 CollectionsUtil.getPropertyValueMap(Collection<O>, String, String)
+### 6.3 getPropertyValueMap(Collection<O>, String, String)
 
 循环 `objectCollection` ,以 keyPropertyName属性值为key, valuePropertyName属性值为value,组成map返回. 
 
@@ -461,7 +458,6 @@ CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 
  list.add(new User("刘备", 25));
  
  LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueMap(list, "name", "age")));
-
 ```
  
 **返回:** 
@@ -500,13 +496,13 @@ CollectionsUtil.**getPropertyValueMap**(Collection<O>, String, String) | 循环 
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**group**(Collection<O>, String)| 循环 objectCollection,以 元素的 propertyName属性值为key,相同值的元素组成list作为value,封装成map返回. 
-CollectionsUtil.**group**(Collection<O>, String, Predicate<O>) | 循环 objectCollection,找到符合条件的 includePredicate的元素,以元素的 propertyName 属性值为key,相同值的元素组成list作为value,封装成map返回.
-CollectionsUtil.**group**(Collection<O>, Transformer<O, T>)|  循环 objectCollection,将元素使用keyTransformer转成key,相同值的元素组成list作为value,封装成map返回. 
-CollectionsUtil.**group**(Collection<O>, Predicate<O>, Transformer<O, T>) |  循环 objectCollection,找到符合条件的 includePredicate的元素,将元素使用keyTransformer转成key ,相同值的元素组成list作为value,封装成map返回.  
-CollectionsUtil.**groupOne**(Collection<O>, String) | 循环 objectCollection,以元素的 propertyName属性值为key,元素为value,封装成map返回(map只put第一个匹配的元素,后面出现相同的元素将会忽略). 
+**group**(Collection<O>, String)| 循环 objectCollection,以 元素的 propertyName属性值为key,相同值的元素组成list作为value,封装成map返回. 
+**group**(Collection<O>, String, Predicate<O>) | 循环 objectCollection,找到符合条件的 includePredicate的元素,以元素的 propertyName 属性值为key,相同值的元素组成list作为value,封装成map返回.
+**group**(Collection<O>, Transformer<O, T>)|  循环 objectCollection,将元素使用keyTransformer转成key,相同值的元素组成list作为value,封装成map返回. 
+**group**(Collection<O>, Predicate<O>, Transformer<O, T>) |  循环 objectCollection,找到符合条件的 includePredicate的元素,将元素使用keyTransformer转成key ,相同值的元素组成list作为value,封装成map返回.  
+**groupOne**(Collection<O>, String) | 循环 objectCollection,以元素的 propertyName属性值为key,元素为value,封装成map返回(map只put第一个匹配的元素,后面出现相同的元素将会忽略). 
 
-### 7.1 CollectionsUtil.group(Collection<O>, String)
+### 7.1 group(Collection<O>, String)
 
 循环 `objectCollection`,以 元素的 propertyName属性值为key,相同值的元素组成list作为value,封装成map返回. 
 
@@ -548,7 +544,7 @@ CollectionsUtil.**groupOne**(Collection<O>, String) | 循环 objectCollection,�
     }
 ```
 
-### 7.2 CollectionsUtil.group(Collection<O>, String, Predicate<O>)
+### 7.2 group(Collection<O>, String, Predicate<O>)
 
 循环 `objectCollection`,找到符合条件的 includePredicate的元素,以元素的 propertyName 属性值为key,相同值的元素组成list作为value,封装成map返回. 
 
@@ -604,7 +600,7 @@ Predicate<User> comparatorPredicate = BeanPredicateUtil.comparatorPredicate("age
 Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPredicate);
 ```
 
-### 7.3 CollectionsUtil.group(Collection<O>, Transformer<O, T>)
+### 7.3 group(Collection<O>, Transformer<O, T>)
 
 循环 `objectCollection`,将元素使用keyTransformer转成key,相同值的元素组成list作为value,封装成map返回. 
 
@@ -689,7 +685,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 
 ```
  
-### 7.4 CollectionsUtil.group(Collection<O>, Predicate<O>, Transformer<O, T>)
+### 7.4 group(Collection<O>, Predicate<O>, Transformer<O, T>)
 循环 `objectCollection`,找到符合条件的 includePredicate的元素,将元素使用keyTransformer转成key ,相同值的元素组成list作为value,封装成map返回. 
 
 **说明:**
@@ -767,7 +763,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
         }
 ```
 
-### 7.5 CollectionsUtil.groupOne(Collection<O>, String)
+### 7.5 groupOne(Collection<O>, String)
 
 循环 objectCollection,以元素的 propertyName属性值为key,元素为value,封装成map返回(map只put第一个匹配的元素,后面出现相同的元素将会忽略). 
 
@@ -809,13 +805,13 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**remove**(Collection<O>, O)|  从 objectCollection中 删除removeElement (原集合对象不变). 
-CollectionsUtil.**removeAll**(Collection<O>, Collection<O>)|  从 objectCollection中删除所有的 removeCollection (原集合对象不变). 
-CollectionsUtil.**removeAll**(Collection<O>, String, V...)|  从 objectCollection中 删除所有的 propertyName 值是在 propertyValues中的对象 (原集合对象不变). 
-CollectionsUtil.**removeAll**(Collection<O>, String, Collection<V>)|  从 objectCollection中 删除所有的 propertyName 值在 propertyValueList集合中的对象 (原集合对象不变). 
-CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元素的新list (原集合对象不变). 
+**remove**(Collection<O>, O)|  从 objectCollection中 删除removeElement (原集合对象不变). 
+**removeAll**(Collection<O>, Collection<O>)|  从 objectCollection中删除所有的 removeCollection (原集合对象不变). 
+**removeAll**(Collection<O>, String, V...)|  从 objectCollection中 删除所有的 propertyName 值是在 propertyValues中的对象 (原集合对象不变). 
+**removeAll**(Collection<O>, String, Collection<V>)|  从 objectCollection中 删除所有的 propertyName 值在 propertyValueList集合中的对象 (原集合对象不变). 
+**removeDuplicate**(Collection<O>)| 去重,返回没有重复元素的新list (原集合对象不变). 
 
-### 8.1 CollectionsUtil.remove(Collection<O>, O)
+### 8.1 remove(Collection<O>, O)
 
 从 `objectCollection`中 删除removeElement (原集合对象不变). 
 
@@ -851,7 +847,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
  ["xinge","feilong1","feilong2","feilong2"]
 ```
 
-### 8.2 CollectionsUtil.removeAll(Collection<O>, Collection<O>)
+### 8.2 removeAll(Collection<O>, Collection<O>)
 
 从 `objectCollection`中删除所有的 `removeCollection` (原集合对象不变). 
 
@@ -871,7 +867,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
 ```JSON
  ["xinge"]
 ```
-### 8.3 CollectionsUtil.removeAll(Collection<O>, String, V...)
+### 8.3 removeAll(Collection<O>, String, V...)
 
 从 `objectCollection`中 删除所有的 `propertyName` 值是在 `propertyValues`中的对象 (原集合对象不变). 
 
@@ -920,7 +916,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
  }]
 ```
 
-### 8.4 CollectionsUtil.removeAll(Collection<O>, String, Collection<V>)
+### 8.4 removeAll(Collection<O>, String, Collection<V>)
 
 从 `objectCollection`中 删除所有的 `propertyName` 值在 `propertyValueList`集合中的对象 (原集合对象不变). 
 
@@ -955,7 +951,7 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
  }]
 ```
 
-### 8.5  CollectionsUtil.removeDuplicate(Collection<O>)
+### 8.5 removeDuplicate(Collection<O>)
 
 去重,返回没有重复元素的新list (原集合对象不变). 
 
@@ -986,10 +982,10 @@ CollectionsUtil.**removeDuplicate**(Collection<O>)| 去重,返回没有重复元
 
 方法 | Description 
 :---- | :---------
-CollectionsUtil.**collect**(Iterable<O>, Transformer<? super O, ? extends T>)| 循环 inputIterable,将每个元素使用 transformer 转换成新的对象,返回新的list. 
-CollectionsUtil.**collect**(Iterator<O>, Transformer<? super O, ? extends T>)| 循环 inputIterator,将每个元素使用 transformer 转换成新的对象 返回新的list. 
+**collect**(Iterable<O>, Transformer<? super O, ? extends T>)| 循环 inputIterable,将每个元素使用 transformer 转换成新的对象,返回新的list. 
+**collect**(Iterator<O>, Transformer<? super O, ? extends T>)| 循环 inputIterator,将每个元素使用 transformer 转换成新的对象 返回新的list. 
 
-### 9.1 CollectionsUtil.collect(Iterable<O>, Transformer<? super O, ? extends T>)
+### 9.1 collect(Iterable<O>, Transformer<? super O, ? extends T>)
 
 循环 `inputIterable`,将每个元素使用 `transformer` 转换成新的对象,返回新的list. 
 
@@ -1052,7 +1048,7 @@ CollectionsUtil.**collect**(Iterator<O>, Transformer<? super O, ? extends T>)| �
  }
 ```
  
-### 9.2 CollectionsUtil.collect(Iterator<O>, Transformer<? super O, ? extends T>)
+### 9.2 collect(Iterator<O>, Transformer<? super O, ? extends T>)
 
 循环 `inputIterator`,将每个元素使用 `transformer` 转换成新的对象,返回新的list. 
 

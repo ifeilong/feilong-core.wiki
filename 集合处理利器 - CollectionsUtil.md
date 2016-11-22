@@ -139,7 +139,7 @@ CollectionsUtil.**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配predicat
 
 ### 2.2 CollectionsUtil.find(Iterable<O>, Predicate<O>)
 
-场景: 从list中查找name是 关羽,并且 age等于30的User对象 
+场景: 从list中查找`name是 关羽`,并且 `age等于30`的User对象 
 
 ```JAVA
  List<User> list = toList(//

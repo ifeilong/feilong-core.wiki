@@ -262,6 +262,45 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", propertyValueLi
      }]
 ```
 
+**重构:**
+
+对于以下代码: 
+
+```JAVA
+ // 当前店铺 的物流方式Id set
+ Set<Long> distributionModeIdSet = new HashSet<>();
+ for (TemeplateDistributionMode tdCmd : temeplateDistributionModeList){
+     distributionModeIdSet.add(tdCmd.getDistributionModeId());
+ }
+ 
+ // 拿到所有的物流方式 列表
+ List<DistributionCommand> distributionCommandList = freigthMemoryManager.getDistributionList();
+ 
+ // 根据 物流方式ID 找出 支持本商铺的 DistributionCommand
+ List<DistributionCommand> curShopDistributionCommandList = new ArrayList<>();
+ 
+ for (Long modeId : distributionModeIdSet){
+     for (DistributionCommand distributionCmd : distributionCommandList){
+         if (modeId.equals(distributionCmd.getDistributionModeId())){
+             curShopDistributionCommandList.add(distributionCmd);
+         }
+     }
+ }
+ 
+```
+可以重构成: 
+
+```JAVA
+ // 当前店铺 的物流方式Id set
+ Set<Long> distributionModeIdSet = CollectionsUtil.getPropertyValueSet(temeplateDistributionModeList, "distributionModeId");
+ // 拿到所有的物流方式 列表
+ List<DistributionCommand> distributionCommandList = freigthMemoryManager.getDistributionList();
+ 
+ // 根据 物流方式ID 找出 支持本商铺的 DistributionCommand
+ List<DistributionCommand> curShopDistributionCommandList = CollectionsUtil.select(distributionCommandList, "distributionModeId", distributionModeIdSet);
+```
+
+
 ### 4.3 select(Collection<O>, Predicate<O>)
 按照指定的 `Predicate`,返回查询出来的集合. 
 

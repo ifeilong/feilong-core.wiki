@@ -78,8 +78,8 @@
 
 方法 | Description 
 :---- | :---------
-**find**(Iterable<O>, String, V) | 找到 iterable中,第一个 propertyName属性名称值是 propertyValue 的对应元素. 
-**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配predicate 的第一个元素并返回. 
+**find**(Iterable<O>, String, V) | 找到 iterable中,第一个 propertyName属性名称值是 `propertyValue` 的对应元素. 
+**find**(Iterable<O>, Predicate<O>) | 迭代查找匹配`predicate` 的第一个元素并返回. 
 
 ### 2.1 find(Iterable<O>, String, V)
 
@@ -202,7 +202,7 @@
 循环 `objectCollection`,获得元素 bean的 propertyName的值,判断是否在propertyValues 数组中;如果在,将该对象存入list中返回. 
 
 **注意:**
-- 查询的结果的顺序按照原来 objectCollection里面的顺序,和参数 propertyValues 无关,如果你需要结果里面的元素按照指定的propertyValues 顺序排序的话,可以将结果再调用SortUtil.sortListByFixedOrderPropertyValueArray(List, String, Object) 
+- 查询的结果的顺序按照原来 `objectCollection`里面的顺序,和参数 `propertyValues` 无关,如果你需要结果里面的元素按照指定的`propertyValues` 顺序排序的话,可以将结果再调用`SortUtil.sortListByFixedOrderPropertyValueArray(List, String, Object)` 
 
 **示例:**
 
@@ -232,8 +232,8 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", array)));
 循环 `objectCollection`,获得元素 bean 的propertyName的值,判断是否在propertyValueList 集合中;如果在,将该对象存入list中返回. 
 
 **说明:**
-- 查询的结果的顺序按照原来 objectCollection里面的顺序,和参数 propertyValueList 无关,如果你需要结果里面的元素按照指定的 propertyValueList顺序排序的话,可以将结果再调用SortUtil.sortListByFixedOrderPropertyValueList(List, String, List) 
-和该方法正好相反的是 selectRejected(Collection, String, Collection) 
+- 查询的结果的顺序按照原来 `objectCollection`里面的顺序,和参数 `propertyValueList` 无关,如果你需要结果里面的元素按照指定的 `propertyValueList`顺序排序的话,可以将结果再调用`SortUtil.sortListByFixedOrderPropertyValueList(List, String, List)` 
+- 和该方法正好相反的是 `selectRejected(Collection, String, Collection)`
 
 **示例:**
 场景: 查询 name属性是"张飞"或者是"刘备"的 User list 

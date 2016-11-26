@@ -63,7 +63,7 @@ Long[] includeKeys = { 5L, 4L };
 LOGGER.debug(JsonUtil.format(MapUtil.extractSubMap(map, includeKeys, "id")));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
 {
@@ -111,7 +111,7 @@ map.put("d", 3003);
 LOGGER.debug(JsonUtil.format(MapUtil.getSubMap(map, "a", "c")));
 ```
 
-**返回: **
+**返回:**
 ```JSON
 {
 "a": 3007,
@@ -359,7 +359,7 @@ MapUtil.putMultiValue(mutiMap, "age", "30");
 LOGGER.debug(JsonUtil.format(mutiMap));
 ```
  
-**返回: **
+**返回:**
 ```JSON
 {
 "name": [
@@ -418,7 +418,7 @@ map.put("country", "china");
 LOGGER.debug(JsonUtil.format(MapUtil.removeKeys(map, "country")));
 ```
  
-**返回: **
+**返回:**
 ```JSON
 {
 "name": "feilong",
@@ -446,7 +446,7 @@ arrayValueMap.put("city", new String[] { "南通市" });
 LOGGER.info(JsonUtil.format(ParamUtil.toSingleValueMap(arrayValueMap)));
 ```
 
-**返回: **
+**返回:**
 ```JSON
 {
 "province": "江苏省",
@@ -465,7 +465,7 @@ arrayValueMap.put("city", new String[] { "南通市" });
 LOGGER.info(JsonUtil.format(ParamUtil.toSingleValueMap(arrayValueMap)));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
 {
@@ -494,7 +494,7 @@ singleValueMap.put("city", "南通市");
 LOGGER.info(JsonUtil.format(ParamUtil.toArrayValueMap(singleValueMap)));
 ```
 
-**返回: **
+**返回:**
 ```JSON
 {
 "province": ["江苏省"],
@@ -529,7 +529,7 @@ map.put("c", 3001);
 map.put("d", 3003);
 LOGGER.debug(JsonUtil.format(MapUtil.invertMap(map)));
 ```
-**返回: **
+**返回:**
 ```JSON
 {
 "3001": "c",

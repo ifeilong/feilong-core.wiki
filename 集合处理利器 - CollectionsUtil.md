@@ -157,7 +157,7 @@
  LOGGER.debug(JsonUtil.format(user));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -216,7 +216,7 @@ String[] array = { "刘备", "关羽" };
 LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", array)));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
        [{
@@ -250,7 +250,7 @@ propertyValueList.add("刘备");
 LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", propertyValueList)));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
     [{
@@ -319,7 +319,7 @@ list.add(3L);
 LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, new EqualPredicate<Long>(1L))));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
 [1,1]
@@ -336,7 +336,7 @@ List<Integer> select = CollectionsUtil.select(toList(1, 5, 10, 30, 55, 88, 1, 12
 LOGGER.debug(JsonUtil.format(select, 0, 0));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  [30,55,88,12]
@@ -367,7 +367,7 @@ List<User> selectRejected = CollectionsUtil.selectRejected(list, "name", "刘备
 LOGGER.info(JsonUtil.format(selectRejected));
 ```
  
-**返回: **
+**返回:**
 ```JSON
 [{
 "age": 24,
@@ -394,7 +394,7 @@ propertyValueList.add("刘备");
 LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propertyValueList)));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  [{
@@ -418,7 +418,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
  CollectionsUtil.selectRejected(list, new EqualPredicate<Long>(1L))
 ```
  
-**返回: **
+**返回:**
 ```JSON
  2L, 3L
 ```
@@ -450,7 +450,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  [2,5,5]
@@ -474,7 +474,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
  LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueSet(list, "id")));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  [2,5]
@@ -521,7 +521,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
  LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueMap(list, "name", "age")));
 
 ```
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -563,7 +563,7 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
  LOGGER.debug(JsonUtil.format(map));
 ```
  
-**返回: **
+**返回:**
 ```JSON
     {
         "张飞": [ {
@@ -612,7 +612,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", new Predicate<
 });
 LOGGER.info(JsonUtil.format(map));
 ``` 
-**返回: **
+**返回:**
 
 ```JSON
     {
@@ -680,7 +680,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
     {
@@ -825,7 +825,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -871,7 +871,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
  LOGGER.info(JsonUtil.format(CollectionsUtil.remove(list, "feilong2")));
 ```
  
-**返回: **
+**返回:**
 ```JSON
  ["xinge","feilong1"]
 ```
@@ -902,7 +902,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
  List<String> removeList = CollectionsUtil.removeAll(list, toList("feilong2", "feilong1"));
 ```
  
-**返回: **
+**返回:**
 ```JSON
  ["xinge"]
 ```
@@ -927,7 +927,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
  LOGGER.info(JsonUtil.format(removeAll));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  [{
@@ -946,7 +946,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
  LOGGER.info(JsonUtil.format(removeAll));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  [{
@@ -981,7 +981,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
  LOGGER.info(JsonUtil.format(removeAll));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  [{
@@ -1007,7 +1007,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 
 ```
  
-返回: 
+返回:
 
 ```JSON
  ["feilong1","feilong2","feilong3"]
@@ -1043,7 +1043,7 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
  LOGGER.info(JsonUtil.format(collect, 0, 0));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  [null,null,null,null]

@@ -88,7 +88,7 @@
  String[] array = ConvertUtil.toArray(list, String.class);
  LOGGER.info(JsonUtil.format(array));
 ``` 
-**返回: **
+**返回:**
 ```JSON
  ["xinge","feilong"]
 ```  
@@ -171,7 +171,7 @@
  LOGGER.debug("{}", toList(set));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  [a,b]
@@ -224,7 +224,7 @@
 	 LOGGER.debug(JsonUtil.format(ConvertUtil.toMap("张飞", "丈八蛇矛")));
 	```
 	 
-	**返回: **
+	**返回:**
 	```JSON
 	 {"张飞": "丈八蛇矛"}
 	```
@@ -338,7 +338,7 @@
  }
 ```
  
-**返回: **
+**返回:**
 
 ```JAVA
  key:[1],value:[[2, 2]]
@@ -386,7 +386,7 @@
  }
 ```
  
-**返回: **
+**返回:**
 ```JAVA
  key:[1],value:[2]
 ```
@@ -412,7 +412,7 @@
  }
 ```
  
-**返回: **
+**返回:**
 ```JAVA
  key:[1],value:[[2, 2]]
 ```
@@ -447,7 +447,7 @@
  LOGGER.debug(JsonUtil.format(toMap(properties)));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -480,7 +480,7 @@
 	 LOGGER.debug(JsonUtil.format(map));
 	```
 	 
-	**返回: **
+	**返回:**
 	
 	```JSON
 	 {
@@ -503,7 +503,7 @@
 	 
 	```
 	 
-	**返回: **
+	**返回:**
 	
 	```JSON
 	 {
@@ -563,7 +563,7 @@
 	
 	```
 	 
-	**返回: **
+	**返回:**
 	
 	```JSON
 	 {
@@ -588,7 +588,7 @@
 	
 	```
 	 
-	**返回: **
+	**返回:**
 	
 	```JSON
 	 {
@@ -1109,7 +1109,7 @@ boolean **onlyFirstToString** = true; | 只转第一个值
  LOGGER.debug(JsonUtil.format(ConvertUtil.toStrings(urls)));
 ```
  
-**返回: **
+**返回:**
 ```JSON
  [
  "http://www.exiaoshuo.com/jinyiyexing0/",
@@ -1226,7 +1226,7 @@ boolean **onlyFirstToString** = true; | 只转第一个值
  LOGGER.debug(JsonUtil.format(properties));
 ```
  
-**返回: **
+**返回:**
 
 ```JSON
  {"name": "feilong"}

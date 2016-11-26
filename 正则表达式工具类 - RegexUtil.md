@@ -3,23 +3,18 @@
 在文本处理中，`正则表达式`几乎是全能的，但Java的正则表达式有时候处理写起来比较繁琐，所以该工具类封装了部分常用功能，以简化代码书写。就如说我要匹配一段文本中的某些部分，我们需要这样做：
 
 ```JAVA
-
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-...
-
-Pattern pattern = Pattern.compile(regex, Pattern.DOTALL);
-Matcher matcher = pattern.matcher(content);
-if (matcher.find()) {
-    String result= matcher.group();
-}
-
+	import java.util.regex.Matcher;
+	import java.util.regex.Pattern;
+	...
+	Pattern pattern = Pattern.compile(regex, Pattern.DOTALL);
+	Matcher matcher = pattern.matcher(content);
+	if (matcher.find()) {
+	    String result= matcher.group();
+	}
 ```
 
 其中牵涉到多个对象，用的时候不太容易记住,而且写起来也繁杂。
 因此，此处做了一层封装,简化调用：
-
 
 ```JAVA
     /**
@@ -144,8 +139,6 @@ if (matcher.find()) {
         Map<Integer, String> map = group(regexPattern, input);
         return map.get(group);
     }
-
-
 ```
 
 ## 2.RegexUtil.matches(String, CharSequence)方法
@@ -154,9 +147,7 @@ if (matcher.find()) {
 
 比如 测试手机号码的单元测试类 https://github.com/venusdrogon/feilong-core/blob/master/src/test/java/com/feilong/core/util/regexutiltest/MobilephonePatternParameterizedTest.java
 
-
 ```JAVA
-
     @Parameters(name = "RegexUtil.matches(RegexPattern.MOBILEPHONE, {0})={1}")
     public static Iterable<Object[]> data(){
         String[] valids = { "18501646315", "15001841317", "14701841318" };
@@ -183,10 +174,7 @@ if (matcher.find()) {
     public void matches(){
         assertEquals(expectedValue, RegexUtil.matches(MOBILEPHONE, input));
     }
-
 ```
-
-
 
 ## 3.RegexUtil.group(String, CharSequence)方法 
 
@@ -203,7 +191,7 @@ if (matcher.find()) {
  RegexUtil.group(regexPattern, email);
 ```
  
-**返回: **
+**返回:**
 ```
     0 venusdrogon@163.com
     1 venusdrogon

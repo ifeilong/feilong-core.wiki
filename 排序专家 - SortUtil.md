@@ -161,7 +161,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
                  new PropertyComparator<User>("age"));
 ```
 
-**返回: **
+**返回:**
 
 ```JAVA
  assertThat(list, contains(liubei10, liubei25, liubei30, liubei60, guanyu));
@@ -192,7 +192,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  SortUtil.sortListByFixedOrderPropertyValueArray(resultList, "name", "刘备", "关羽"));
 ```
 
-**返回: **
+**返回:**
 
 ```JAVA
  assertThat(resultList, contains(liubei, guanyu));
@@ -215,7 +215,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  returnList = sortListByFixedOrderPropertyValueList(returnList, "name", toList("刘备", "关羽"));
 ```
 
-**返回: **
+**返回:**
 
 ```JAVA
  assertThat(returnList, contains(liubei, guanyu));
@@ -241,7 +241,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  LOGGER.debug(JsonUtil.formatWithIncludes(list, "id", "age"));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  [
@@ -284,7 +284,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  LOGGER.debug(JsonUtil.format(SortUtil.sortMapByKeyAsc(map)));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -316,7 +316,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  LOGGER.debug(JsonUtil.format(SortUtil.sortMapByKeyDesc(map)));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -343,7 +343,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  LOGGER.debug(JsonUtil.format(SortUtil.sortMapByValueAsc(map)));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -371,7 +371,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  LOGGER.debug(JsonUtil.format(SortUtil.sortMapByValueDesc(map)));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -405,7 +405,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  LOGGER.debug(JsonUtil.format(SortUtil.sortByKeyAsc(map)));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  {
@@ -424,7 +424,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
  LOGGER.debug(JsonUtil.format(SortUtil.sortMap(map, propertyComparator)));
 ```
 
-**返回: **
+**返回:**
 
 ```JSON
  {

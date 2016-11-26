@@ -8,7 +8,7 @@ JAVA开发排序少不了的,曾几何时以为排序就是数据库SQL `order b
 
 ## 1.排数组.
 
-Package | Description 
+方法 | Description 
 :---- | :---------
 **sortArray**(T[]) | 对 数组 arrays 进行排序. 
 **sortArray**(T[], Comparator<T>...) | 对 数组 arrays使用 comparator 进行排序. 
@@ -88,7 +88,7 @@ Package | Description
  assertArrayEquals(toArray("cba", "fba", "almn"), arrays);
 ```
 ## 2.排集合
-Package | Description 
+方法 | Description 
 :---- | :---------
 **sortList**(List<T>) | 对 集合 list 进行排序. 
 **sortList**(List<O>, Comparator<O>...) | 对集合 list,使用指定的 comparators 进行排序. 
@@ -255,7 +255,7 @@ Package | Description
 
 ## 3.排Map
 
-Package | Description 
+方法 | Description 
 :---- | :---------
 **sortMapByKeyAsc**(Map<K, V>) | 按照key asc顺序排序. 
 **sortMapByKeyDesc**(Map<K, V>) | 按照key desc 倒序排序. 

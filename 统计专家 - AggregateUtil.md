@@ -8,8 +8,8 @@ JAVA开发统计少不了的,我们来看看 统计专家 - `AggregateUtil`
 
 方法 | Description 
 :---- | :---------
-avg(Collection<O>, String, int) | 算术平均值
-avg(Collection<O>, String[], int) | 算术平均值
+**avg**(Collection<O>, String, int) | 算术平均值
+**avg**(Collection<O>, String[], int) | 算术平均值
 
 ### 1.1 avg(Collection<O>, String, int)
 
@@ -27,13 +27,12 @@ avg(Collection<O>, String[], int) | 算术平均值
 
 **返回:**4.00 
 
-
 ### 1.2 avg(Collection<O>, String[], int)
 
 算术平均值. 
 
 **说明:**
-- 返回的 LinkedHashMap,key是 propertyNames的元素,value是基于这个属性名称获得的值的平均值;key的顺序是依照 propertyNames元素的顺序 
+- 返回的 `LinkedHashMap`,key是 `propertyNames`的元素,value是基于这个属性名称获得的值的平均值;key的顺序是依照 propertyNames元素的顺序 
 
 **示例:**
 **场景:** 求的User list 里面 age 以及id属性 的平均值 
@@ -63,16 +62,16 @@ avg(Collection<O>, String[], int) | 算术平均值
 
 方法 | Description 
 :---- | :---------
-groupCount(Collection<O>, String) | 循环 objectCollection,统计 propertyName 的值出现的次数. 
-groupCount(Collection<O>, String, Predicate<O>) | 循环 objectCollection,只选择符合 includePredicate的对象,统计 propertyName的值出现的次数. 
+**groupCount**(Collection<O>, String) | 循环 objectCollection,统计 propertyName 的值出现的次数. 
+**groupCount**(Collection<O>, String, Predicate<O>) | 循环 objectCollection,只选择符合 includePredicate的对象,统计 propertyName的值出现的次数. 
 
 ### 2.1 groupCount(Collection<O>, String)
 
 循环 `objectCollection`,统计 propertyName 的值出现的次数. 
 
 **说明:**
-- 返回的LinkedHashMap,key是propertyName对应的值,value是该值出现的次数;
-- 顺序是 objectCollection propertyName的值的顺序 
+- 返回的`LinkedHashMap`,key是`propertyName`对应的值,value是该值出现的次数;
+- 顺序是 `objectCollection propertyName`的值的顺序 
 
 **示例:**
 场景: 统计user list,属性名字是name 的值的数量 
@@ -102,11 +101,11 @@ groupCount(Collection<O>, String, Predicate<O>) | 循环 objectCollection,只选
 循环 `objectCollection`,只选择符合 `includePredicate`的对象,统计 `propertyName`的值出现的次数. 
 
 **说明:**
-- 返回的LinkedHashMap,key是propertyName对应的值,value是该值出现的次数;
+- 返回的`LinkedHashMap`,key是propertyName对应的值,value是该值出现的次数;
 - 顺序是 objectCollection propertyName的值的顺序 
 
 **示例:**
-**场景:** 统计user list(条件是 age > 30 的user),name属性值的数量 
+**场景:** 统计user list(条件是 `age > 30` 的user),name属性值的数量 
 ```JAVA
  List<User> list = new ArrayList<>();
  list.add(new User("张飞", 20));
@@ -159,7 +158,7 @@ groupCount(Collection<O>, String, Predicate<O>) | 循环 objectCollection,只选
  LOGGER.info("" + AggregateUtil.sum(list, "id"));
 ```
 
-返回:12 
+**返回:**12 
 
 **说明:**
 当你需要写这样的代码的时候, 
@@ -195,7 +194,7 @@ groupCount(Collection<O>, String, Predicate<O>) | 循环 objectCollection,只选
 
 **示例:**
 
-**场景:** 统计user list(条件是 id >10),id属性值的总和 
+**场景:** 统计user list(条件是 `id >10`),id属性值的总和 
 
 ```JAVA
  List<User> list = new ArrayList<>();
@@ -212,8 +211,7 @@ groupCount(Collection<O>, String, Predicate<O>) | 循环 objectCollection,只选
  });
 ```
  
- 
-**返回:**new BigDecimal(100L) 
+**返回:**`new BigDecimal(100L)` 
 
 当然这段代码,你还可以优化成: 
 
@@ -224,13 +222,13 @@ groupCount(Collection<O>, String, Predicate<O>) | 循环 objectCollection,只选
 
 ### 3.3 sum(Collection<O>, String...)
 
-总和,计算集合对象objectCollection 内指定的属性名 propertyNames 值的总和. 
+总和,计算集合对象`objectCollection` 内指定的属性名 `propertyNames` 值的总和. 
 
 **说明:**
 - 如果通过反射某个元素值是null,则使用默认值0代替,再进行累加 
 
 **示例:**
-场景: 在user list 中,分别统计 id属性以及age属性值总和 
+**场景:** 在user list 中,分别统计 id属性以及age属性值总和 
 
 ```JAVA
  User user1 = new User(2L);

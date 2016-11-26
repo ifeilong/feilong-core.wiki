@@ -10,9 +10,9 @@
 
 方法 | Description 
 :---- | :---------
-DateExtensionUtil.**formatDuration**(Date) | 将开始时间 beginDate 到当前时间 new Date(),两日期之间的绝对值间隔,格式化成直观的表示方式. 
-DateExtensionUtil.**formatDuration**(Date, Date) | 将beginDate和 endDate 两日期之间的绝对值间隔,格式化成直观的表示方式. 
-DateExtensionUtil.**formatDuration**(long) | 将间隔毫秒数 spaceMilliseconds,格式化成直观的表示方式. 
+**formatDuration**(Date) | 将开始时间 beginDate 到当前时间 new Date(),两日期之间的绝对值间隔,格式化成直观的表示方式. 
+**formatDuration**(Date, Date) | 将beginDate和 endDate 两日期之间的绝对值间隔,格式化成直观的表示方式. 
+**formatDuration**(long) | 将间隔毫秒数 spaceMilliseconds,格式化成直观的表示方式. 
 
 在日常开发中,我们经常要计算某个方法执行的时间(耗时时间)
 
@@ -30,7 +30,6 @@ DateExtensionUtil.**formatDuration**(long) | 将间隔毫秒数 spaceMillisecond
     }
 ```
 输出 `53259`
-
 
 可以重构成
 
@@ -56,12 +55,12 @@ DateExtensionUtil.**formatDuration**(long) | 将间隔毫秒数 spaceMillisecond
 
 方法 | Description 
 :---- | :---------
-DateExtensionUtil.**getIntervalWeek**(Date, Date) | 获得相差的**星期数**(绝对值). 
-DateExtensionUtil.**getIntervalDay**(Date, Date) | 计算两个时间相差的的**天数**(绝对值). 
-DateExtensionUtil.**getIntervalHour**(Date, Date) | 两个时间相差的的**小时数**(绝对值). 
-DateExtensionUtil.**getIntervalMinute**(Date, Date) | 两个时间相差的**分钟**(绝对值). 
-DateExtensionUtil.**getIntervalSecond**(Date, Date) | 两个时间相差的**秒数**(绝对值). 
-DateExtensionUtil.**getIntervalTime**(Date, Date) | 两个时间相差的**毫秒数** (绝对值). 
+**getIntervalWeek**(Date, Date) | 获得相差的**星期数**(绝对值). 
+**getIntervalDay**(Date, Date) | 计算两个时间相差的的**天数**(绝对值). 
+**getIntervalHour**(Date, Date) | 两个时间相差的的**小时数**(绝对值). 
+**getIntervalMinute**(Date, Date) | 两个时间相差的**分钟**(绝对值). 
+**getIntervalSecond**(Date, Date) | 两个时间相差的**秒数**(绝对值). 
+**getIntervalTime**(Date, Date) | 两个时间相差的**毫秒数** (绝对值). 
 
 比如下列代码,
 
@@ -91,5 +90,5 @@ if (DateExtensionUtil.getIntervalTime(new Date(), emailCheck.getModifyTime()) > 
 
 方法 | Description 
 :---- | :---------
-DateExtensionUtil.**getResetTodayAndTomorrow**() |  获得重置清零的今天和明天,`当天 00:00:00.000` 及`下一天 00:00:00.000`. 
-DateExtensionUtil.**getResetYesterdayAndToday**() | 获得重置清零的昨天和今天,`昨天 00:00:00.000` 及 `当天 00:00:00.000`. 
+**getResetTodayAndTomorrow**() |  获得重置清零的今天和明天,`当天 00:00:00.000` 及`下一天 00:00:00.000`. 
+**getResetYesterdayAndToday**() | 获得重置清零的昨天和今天,`昨天 00:00:00.000` 及 `当天 00:00:00.000`. 

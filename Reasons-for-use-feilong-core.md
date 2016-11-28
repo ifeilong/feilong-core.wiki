@@ -1,11 +1,11 @@
 使用`feilong-core`的理由
 ===========
 
-1.  有常用的工具类 (如 处理日期的 `DateUtil`,处理 集合 的 `CollectionsUtil` 等)
+1.	有常用的工具类 (如 处理日期的 `DateUtil`,处理 集合 的 `CollectionsUtil` 等)
 1.	有常用的JAVA常量类 (如日期格式 `DatePattern`, 时间间隔 `TimeInterval` 等)
 1.	不必要的`Exception` 转成了`RuntimeException`,减少不必要的代码
-1.  国内`中文注释`最完善的API
-1.  有完善的单元测试
+1.	国内`中文注释`最完善的API
+1.	有完善的单元测试
 
 
 ## 1."看一眼你就会爱上他"的方法 
@@ -17,7 +17,6 @@
 你需要这么写 
 
 ```JAVA
-
 	List<Long> itemIds = new ArrayList<Long>();
 	itemIds.add(itemId);
 	
@@ -30,18 +29,14 @@
 你现在可以这么写
 
 ```JAVA
-
 	sdkItemManager.findItemImageByItemIds(ConvertUtil.toList(itemId), null);
 ```
 
-
 一行代码,轻松快乐的写代码
-
 
 同样,下面的代码 
 
 ```JAVA
-
 	List<Long> skuIds = new ArrayList<Long>();
 	skuIds.add(9L);
 	skuIds.add(10L);
@@ -49,23 +44,19 @@
 	skuIds.add(18L);
 	skuIds.add(20L);
 	BundleValidateResult result = bundleManager.validateBundle(3L, skuIds, 10);
-
 ```
 
 依然,可以简写 
 
-
 ```JAVA
-
 	List<Long> skuIds=ConvertUtil.toList(9L, 10L, 13L, 18L, 20L);
 	BundleValidateResult result = bundleManager.validateBundle(3L, skuIds, 10);
 
 ```
 
-
 代码的可读性更高,更简洁
 
-**PS:**如果使用 `import static` 代码可以更简介
+**PS:**如果使用 `import static` 代码可以更简洁
 
 ### 1.2 CollectionsUtil.getPropertyValueList(Collection<O>, String)
 
@@ -73,7 +64,7 @@
 
 很多场合下,手头上有 `bean list`, 但是操作的时候,你可能需要使用每个bean里面的某个属性
 
-比如: 提取SalesOrderCommand list里面的id属性组成 `List<Long>`
+**比如:** 提取SalesOrderCommand list里面的id属性组成 `List<Long>`
 
 ```JAVA
 		List<SalesOrderCommand> salesOrderPage = sdkOrderDao.findOrdersWithOutPage(sorts, searchParam);
@@ -104,7 +95,6 @@
 
 **PS:** 相似的方法,还有 `CollectionsUtil.getPropertyValueSet(Collection<O>, String)` 以及 `CollectionsUtil.getPropertyValueMap(Collection<O>, String, String)`
 
-
 ## 2.不能不说的异常处理
 
 众所周知,JAVA 有 `checked exception` 和 `uncheckedException` 之分,也就是我们常说的 `RuntimeException`和 `Exception`
@@ -114,7 +104,6 @@
 比如,大部分小伙伴的代码是这样的:
 
 ```JAVA
-
 	public ContactCommand toContactCommand(ContactCommand command) {
 		try {
 			BeanUtils.copyProperties(command, this);
@@ -124,7 +113,6 @@
 		}
 		return command;
 	}
-
 ```
 
 其实细究下来,上述代码是**不合理**的, 如果转换的时候出现了异常,这里就会出现数据没有转换过去的情况,
@@ -134,7 +122,6 @@
 这时可以使用 `com.feilong.core.bean.BeanUtil`
 
 ```JAVA
-
     public ContactCommand toContactCommand(ContactCommand command){
         com.feilong.core.bean.BeanUtil.copyProperties(command, this);
         return command;
@@ -154,7 +141,6 @@
 **源码示例:**
 
 ```JAVA
-
     /**
      * 计算两个时间相差的的天数(<span style="color:red">绝对值</span>).
      * 
@@ -207,7 +193,6 @@
     public static int getIntervalDay(Date date1,Date date2){
         return getIntervalDay(getIntervalTime(date1, date2));
     }
-
 ```
 
 ## 4. 每个方法均有完善的 junit test
@@ -219,7 +204,6 @@
 比如 `MapUtilGetSubMapTest`
 
 ```JAVA
-
 	package com.feilong.core.util.maputiltest;
 	
 	import static java.util.Collections.emptyMap;
@@ -310,5 +294,4 @@
 	        assertEquals(emptyMap(), MapUtil.getSubMap(emptyMap(), "a", "c"));
 	    }
 	}
-
 ```

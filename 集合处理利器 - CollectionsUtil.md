@@ -16,32 +16,32 @@
 对于以下代码: 
 
 ```JAVA
- private Set<String> getItemComboIds(List<ShoppingCartLineCommand> lines){
-     Set<String> set = new HashSet<>();
-     if (null != lines && lines.size() > 0){
-         for (ShoppingCartLineCommand line : lines){
-             if (line.getComboIds() != null){
-                 set.addAll(line.getComboIds());
-             }
+private Set<String> getItemComboIds(List<ShoppingCartLineCommand> lines){
+ Set<String> set = new HashSet<>();
+ if (null != lines && lines.size() > 0){
+     for (ShoppingCartLineCommand line : lines){
+         if (line.getComboIds() != null){
+             set.addAll(line.getComboIds());
          }
      }
-     return set;
  }
+ return set;
+}
 ```
  
  
 **可以重构成: **
 ```JAVA
- private Set<String> getItemComboIds(List<ShoppingCartLineCommand> lines){
-     if (isNullOrEmpty(lines)){
-         return Collections.emptySet();
-     }
-     Set<String> set = new HashSet<>();
-     for (ShoppingCartLineCommand line : lines){
-         CollectionsUtil.addAllIgnoreNull(set, line.getComboIds());
-     }
-     return set;
+private Set<String> getItemComboIds(List<ShoppingCartLineCommand> lines){
+ if (isNullOrEmpty(lines)){
+     return Collections.emptySet();
  }
+ Set<String> set = new HashSet<>();
+ for (ShoppingCartLineCommand line : lines){
+     CollectionsUtil.addAllIgnoreNull(set, line.getComboIds());
+ }
+ return set;
+}
 ```
  
 重构之后,方法的复杂度会更小,阅读性更高 
@@ -51,24 +51,24 @@
 对于以下代码: 
 
 ```JAVA 
- List<Object[]> dataList = new ArrayList<>();
- for (T bean : iterable){
-     Object[] objectArray = toObjectArray(bean, propertyNameList);
-     if (isNotNullOrEmpty(objectArray)){
-         dataList.add(objectArray);
-     }
+List<Object[]> dataList = new ArrayList<>();
+for (T bean : iterable){
+ Object[] objectArray = toObjectArray(bean, propertyNameList);
+ if (isNotNullOrEmpty(objectArray)){
+     dataList.add(objectArray);
  }
- return dataList;
+}
+return dataList;
 ``` 
  
 **可以重构成: **
 
 ```JAVA 
- List<Object[]> dataList = new ArrayList<>();
- for (T bean : iterable){
-     addIgnoreNullOrEmpty(dataList, toObjectArray(bean, propertyNameList));
- }
- return dataList;
+List<Object[]> dataList = new ArrayList<>();
+for (T bean : iterable){
+ addIgnoreNullOrEmpty(dataList, toObjectArray(bean, propertyNameList));
+}
+return dataList;
 ```
 
 重构之后,方法的复杂度会更小,阅读性更高 
@@ -86,52 +86,49 @@
 比如以下代码:
 
 ```JAVA
-    public Boolean hasDistributionMode(CalcFreightCommand calcFreightCommand,Long shopId){
-        // 通过收货地址获取支持的物流方式
-        List<DistributionMode> distributionModeList = findDistributeMode(
-                        shopId,
-                        calcFreightCommand.getProvienceId(),
-                        calcFreightCommand.getCityId(),
-                        calcFreightCommand.getCountyId(),
-                        calcFreightCommand.getTownId());
+public Boolean hasDistributionMode(CalcFreightCommand calcFreightCommand,Long shopId){
+    // 通过收货地址获取支持的物流方式
+    List<DistributionMode> distributionModeList = findDistributeMode(
+                    shopId,
+                    calcFreightCommand.getProvienceId(),
+                    calcFreightCommand.getCityId(),
+                    calcFreightCommand.getCountyId(),
+                    calcFreightCommand.getTownId());
 
-        Boolean flag = false;
-        if (Validator.isNotNullOrEmpty(distributionModeList)){
-            if (null != calcFreightCommand.getDistributionModeId()){
-                for (DistributionMode distributionMode : distributionModeList){
-                    if (distributionMode.getId().equals(calcFreightCommand.getDistributionModeId())){
-                        flag = true;
-                    }
+    Boolean flag = false;
+    if (Validator.isNotNullOrEmpty(distributionModeList)){
+        if (null != calcFreightCommand.getDistributionModeId()){
+            for (DistributionMode distributionMode : distributionModeList){
+                if (distributionMode.getId().equals(calcFreightCommand.getDistributionModeId())){
+                    flag = true;
                 }
-            }else{
-                flag = true;
             }
+        }else{
+            flag = true;
         }
-        return flag;
     }
-
+    return flag;
+}
 ```
 
 22行代码,可以重构成
 
 ```JAVA
+public Boolean hasDistributionMode(CalcFreightCommand calcFreightCommand,Long shopId){
+    // 通过收货地址获取支持的物流方式
+    List<DistributionMode> distributionModeList = findDistributeMode(shopId, calcFreightCommand.getProvienceId(), calcFreightCommand.getCityId(), calcFreightCommand.getCountyId(), calcFreightCommand.getTownId());
 
-    public Boolean hasDistributionMode(CalcFreightCommand calcFreightCommand,Long shopId){
-        // 通过收货地址获取支持的物流方式
-        List<DistributionMode> distributionModeList = findDistributeMode(shopId, calcFreightCommand.getProvienceId(), calcFreightCommand.getCityId(), calcFreightCommand.getCountyId(), calcFreightCommand.getTownId());
-
-        if (isNullOrEmpty(distributionModeList)){
-            return false;
-        }
-
-        if (isNullOrEmpty(calcFreightCommand.getDistributionModeId())){
-            return true;
-        }
-
-        DistributionMode distributionMode = CollectionsUtil.find(distributionModeList, "id", calcFreightCommand.getDistributionModeId());
-        return null != distributionMode;
+    if (isNullOrEmpty(distributionModeList)){
+        return false;
     }
 
+    if (isNullOrEmpty(calcFreightCommand.getDistributionModeId())){
+        return true;
+    }
+
+    DistributionMode distributionMode = CollectionsUtil.find(distributionModeList, "id", calcFreightCommand.getDistributionModeId());
+    return null != distributionMode;
+}
 ```
 
 只需要14行代码,而且可阅读性更高
@@ -141,29 +138,29 @@
 场景: 从list中查找`name是 关羽`,并且 `age等于30`的User对象 
 
 ```JAVA
- List<User> list = toList(//
-                 new User("张飞", 23),
-                 new User("关羽", 24),
-                 new User("刘备", 25),
-                 new User("关羽", 30));
- 
- Map<String, Object> map = new HashMap<>();
- map.put("name", "关羽");
- map.put("age", 30);
- 
- Predicate<User> predicate = BeanPredicateUtil.equalPredicate(map);
- 
- User user = CollectionsUtil.find(list, predicate);
- LOGGER.debug(JsonUtil.format(user));
+List<User> list = toList(//
+             new User("张飞", 23),
+             new User("关羽", 24),
+             new User("刘备", 25),
+             new User("关羽", 30));
+
+Map<String, Object> map = new HashMap<>();
+map.put("name", "关羽");
+map.put("age", 30);
+
+Predicate<User> predicate = BeanPredicateUtil.equalPredicate(map);
+
+User user = CollectionsUtil.find(list, predicate);
+LOGGER.debug(JsonUtil.format(user));
 ```
 
 **返回:**
 
 ```JSON
- {
- "age": 30,
- "name": "关羽"
- }
+{
+"age": 30,
+"name": "关羽"
+}
 ```
 
 ## 3. 定位
@@ -175,15 +172,15 @@
 **示例:**
 
 ```JAVA
- List<User> list = new ArrayList<>();
- list.add(new User("张飞", 23));
- list.add(new User("关羽", 24));
- list.add(new User("刘备", 25));
- 
- CollectionsUtil.indexOf(list, "name", "张飞")                          =   0
- 
- CollectionsUtil.indexOf(null, "age", 24)                             =   -1
- CollectionsUtil.indexOf(new ArrayList<User>(), "age", 24)    =   -1
+List<User> list = new ArrayList<>();
+list.add(new User("张飞", 23));
+list.add(new User("关羽", 24));
+list.add(new User("刘备", 25));
+
+CollectionsUtil.indexOf(list, "name", "张飞")                          =   0
+
+CollectionsUtil.indexOf(null, "age", 24)                             =   -1
+CollectionsUtil.indexOf(new ArrayList<User>(), "age", 24)    =   -1
 ```
  
 **说明:**
@@ -219,13 +216,13 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", array)));
 **返回:**
 
 ```JSON
-       [{
-               "age": 24,
-               "name": "关羽"
-           },{
-               "age": 25,
-               "name": "刘备"
-       }]
+[{
+       "age": 24,
+       "name": "关羽"
+   },{
+       "age": 25,
+       "name": "刘备"
+}]
 ```
  
 ### 4.2 select(Collection<O>, String, Collection<V>)
@@ -253,13 +250,13 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", propertyValueLi
 **返回:**
 
 ```JSON
-    [{
-                "age": 23,
-                "name": "张飞"
-            },{
-                "age": 25,
-                "name": "刘备"
-     }]
+[{
+            "age": 23,
+            "name": "张飞"
+        },{
+            "age": 25,
+            "name": "刘备"
+ }]
 ```
 
 **重构:**
@@ -267,37 +264,37 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.select(list, "name", propertyValueLi
 对于以下代码: 
 
 ```JAVA
- // 当前店铺 的物流方式Id set
- Set<Long> distributionModeIdSet = new HashSet<>();
- for (TemeplateDistributionMode tdCmd : temeplateDistributionModeList){
-     distributionModeIdSet.add(tdCmd.getDistributionModeId());
- }
- 
- // 拿到所有的物流方式 列表
- List<DistributionCommand> distributionCommandList = freigthMemoryManager.getDistributionList();
- 
- // 根据 物流方式ID 找出 支持本商铺的 DistributionCommand
- List<DistributionCommand> curShopDistributionCommandList = new ArrayList<>();
- 
- for (Long modeId : distributionModeIdSet){
-     for (DistributionCommand distributionCmd : distributionCommandList){
-         if (modeId.equals(distributionCmd.getDistributionModeId())){
-             curShopDistributionCommandList.add(distributionCmd);
-         }
+// 当前店铺 的物流方式Id set
+Set<Long> distributionModeIdSet = new HashSet<>();
+for (TemeplateDistributionMode tdCmd : temeplateDistributionModeList){
+ distributionModeIdSet.add(tdCmd.getDistributionModeId());
+}
+
+// 拿到所有的物流方式 列表
+List<DistributionCommand> distributionCommandList = freigthMemoryManager.getDistributionList();
+
+// 根据 物流方式ID 找出 支持本商铺的 DistributionCommand
+List<DistributionCommand> curShopDistributionCommandList = new ArrayList<>();
+
+for (Long modeId : distributionModeIdSet){
+ for (DistributionCommand distributionCmd : distributionCommandList){
+     if (modeId.equals(distributionCmd.getDistributionModeId())){
+         curShopDistributionCommandList.add(distributionCmd);
      }
  }
+}
  
 ```
 可以重构成: 
 
 ```JAVA
- // 当前店铺 的物流方式Id set
- Set<Long> distributionModeIdSet = CollectionsUtil.getPropertyValueSet(temeplateDistributionModeList, "distributionModeId");
- // 拿到所有的物流方式 列表
- List<DistributionCommand> distributionCommandList = freigthMemoryManager.getDistributionList();
- 
- // 根据 物流方式ID 找出 支持本商铺的 DistributionCommand
- List<DistributionCommand> curShopDistributionCommandList = CollectionsUtil.select(distributionCommandList, "distributionModeId", distributionModeIdSet);
+// 当前店铺 的物流方式Id set
+Set<Long> distributionModeIdSet = CollectionsUtil.getPropertyValueSet(temeplateDistributionModeList, "distributionModeId");
+// 拿到所有的物流方式 列表
+List<DistributionCommand> distributionCommandList = freigthMemoryManager.getDistributionList();
+
+// 根据 物流方式ID 找出 支持本商铺的 DistributionCommand
+List<DistributionCommand> curShopDistributionCommandList = CollectionsUtil.select(distributionCommandList, "distributionModeId", distributionModeIdSet);
 ```
 
 
@@ -339,7 +336,7 @@ LOGGER.debug(JsonUtil.format(select, 0, 0));
 **返回:**
 
 ```JSON
- [30,55,88,12]
+[30,55,88,12]
 ```
 
 ## 5. 反查
@@ -397,10 +394,10 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 **返回:**
 
 ```JSON
- [{
- "age": 24,
- "name": "关羽"
- }]
+[{
+"age": 24,
+"name": "关羽"
+}]
 ```
  
 ### 5.3 selectRejected(Collection<O>, Predicate<O>)
@@ -414,13 +411,13 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 场景: 从list中查找不等于1的元素 
 
 ```JAVA
- List<Long> list = toList(1L, 1L, 2L, 3L);
- CollectionsUtil.selectRejected(list, new EqualPredicate<Long>(1L))
+List<Long> list = toList(1L, 1L, 2L, 3L);
+CollectionsUtil.selectRejected(list, new EqualPredicate<Long>(1L));
 ```
  
 **返回:**
 ```JSON
- 2L, 3L
+2L, 3L
 ```
 
 ## 6. 提取
@@ -440,20 +437,19 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 场景: 获取user list每个元素的id属性值,组成新的list返回 
 
 ```JAVA
- List<User> list = toList(//
-                 new User(2L),
-                 new User(5L),
-                 new User(5L));
- 
- List<Long> resultList = CollectionsUtil.getPropertyValueList(list, "id");
- LOGGER.debug(JsonUtil.format(resultList));
+List<User> list = toList(//
+             new User(2L),
+             new User(5L),
+             new User(5L));
 
+List<Long> resultList = CollectionsUtil.getPropertyValueList(list, "id");
+LOGGER.debug(JsonUtil.format(resultList));
 ```
  
 **返回:**
 
 ```JSON
- [2,5,5]
+[2,5,5]
 ```
 
 ### 6.2 getPropertyValueSet(Collection<O>, String)
@@ -466,12 +462,12 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 **示例:**
 
 ```JAVA
- List<User> list = new ArrayList<>();
- list.add(new User(2L));
- list.add(new User(5L));
- list.add(new User(5L));
- 
- LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueSet(list, "id")));
+List<User> list = new ArrayList<>();
+list.add(new User(2L));
+list.add(new User(5L));
+list.add(new User(5L));
+
+LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueSet(list, "id")));
 ```
  
 **返回:**
@@ -491,44 +487,41 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 **示例:**
 
 ```JAVA
- List<User> list = new ArrayList<>();
- list.add(new User("张飞", 23));
- list.add(new User("关羽", 24));
- list.add(new User("刘备", 25));
- 
- LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueMap(list, "name", "age")));
+List<User> list = new ArrayList<>();
+list.add(new User("张飞", 23));
+list.add(new User("关羽", 24));
+list.add(new User("刘备", 25));
+
+LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueMap(list, "name", "age")));
 ```
  
 **返回:** 
 
 ```JSON
- {
- "张飞": 23,
- "关羽": 24,
- "刘备": 25
- }
-
+{
+"张飞": 23,
+"关羽": 24,
+"刘备": 25
+}
 ```
 
 如果有元素 keyPropertyName属性值相同,那么后面的值会覆盖前面的值 
 
 ```JAVA
- List<User> list = new ArrayList<>();
- list.add(new User("张飞", 23));
- list.add(new User("关羽", 24));
- list.add(new User("张飞", 25));
- 
- LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueMap(list, "name", "age")));
+List<User> list = new ArrayList<>();
+list.add(new User("张飞", 23));
+list.add(new User("关羽", 24));
+list.add(new User("张飞", 25));
 
+LOGGER.info(JsonUtil.format(CollectionsUtil.getPropertyValueMap(list, "name", "age")));
 ```
 **返回:**
 
 ```JSON
- {
- "张飞": 25,
- "关羽": 24,
- }
-
+{
+"张飞": 25,
+"关羽": 24,
+}
 ```
 
 ## 7. 分组
@@ -554,33 +547,33 @@ LOGGER.info(JsonUtil.format(CollectionsUtil.selectRejected(list, "name", propert
 **示例:**
 
 ```JAVA
- List<User> list = toList(
-                 new User("张飞", 23),
-                 new User("刘备", 25),
-                 new User("刘备", 30));
- 
- Map<String, List<User>> map = CollectionsUtil.group(list, "name");
- LOGGER.debug(JsonUtil.format(map));
+List<User> list = toList(
+             new User("张飞", 23),
+             new User("刘备", 25),
+             new User("刘备", 30));
+
+Map<String, List<User>> map = CollectionsUtil.group(list, "name");
+LOGGER.debug(JsonUtil.format(map));
 ```
  
 **返回:**
 ```JSON
-    {
-        "张飞": [ {
-            "age": 23,
-            "name": "张飞",
-        }],
-        "刘备": [
-            {
-                "age": 25,
-                "name": "刘备",
-            },
-            {
-                "age": 30,
-                "name": "刘备",
-            }
-        ]
-    }
+{
+    "张飞": [ {
+        "age": 23,
+        "name": "张飞",
+    }],
+    "刘备": [
+        {
+            "age": 25,
+            "name": "刘备",
+        },
+        {
+            "age": 30,
+            "name": "刘备",
+        }
+    ]
+}
 ```
 
 ### 7.2 group(Collection<O>, String, Predicate<O>)
@@ -615,21 +608,20 @@ LOGGER.info(JsonUtil.format(map));
 **返回:**
 
 ```JSON
-    {
-        "张飞": [{
-            "age": 28,
-            "name": "张飞"
-        }],
-        "刘备": [{
-                "age": 32,
-                "name": "刘备"
-            },{
-                "age": 30,
-                "name": "刘备"
-            }
-        ]
-    }
-
+{
+    "张飞": [{
+        "age": 28,
+        "name": "张飞"
+    }],
+    "刘备": [{
+            "age": 32,
+            "name": "刘备"
+        },{
+            "age": 30,
+            "name": "刘备"
+        }
+    ]
+}
 ```
  
 当然,对于上述代码,你还可以优化成: 
@@ -651,77 +643,75 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 场景: 从user list中,提取user的姓名的姓为key,user组成list,返回map 
 
 ```JAVA
- User mateng55 = new User("马腾", 55);
- User machao28 = new User("马超", 28);
- User madai27 = new User("马岱", 27);
- User maxiu25 = new User("马休", 25);
- User zhangfei28 = new User("张飞", 28);
- User liubei32 = new User("刘备", 32);
- User guanyu50 = new User("关羽", 50);
- User guanping32 = new User("关平", 32);
- User guansuo31 = new User("关索", 31);
- User guanxing20 = new User("关兴", 18);
- 
- //************************************************************************
- List<User> list = toList(mateng55, machao28, madai27, maxiu25, zhangfei28, liubei32, guanyu50, guanping32, guansuo31, guanxing20);
- 
- //************************************************************************
- 
- Map<String, List<User>> map = CollectionsUtil.group(list,new Transformer<User, String>(){
- 
-     @Override
-     public String transform(User user){
-         //提取名字 的姓
-         return user.getName().substring(0, 1);
-     }
- });
- 
- LOGGER.debug(JsonUtil.format(map));
+User mateng55 = new User("马腾", 55);
+User machao28 = new User("马超", 28);
+User madai27 = new User("马岱", 27);
+User maxiu25 = new User("马休", 25);
+User zhangfei28 = new User("张飞", 28);
+User liubei32 = new User("刘备", 32);
+User guanyu50 = new User("关羽", 50);
+User guanping32 = new User("关平", 32);
+User guansuo31 = new User("关索", 31);
+User guanxing20 = new User("关兴", 18);
 
+//************************************************************************
+List<User> list = toList(mateng55, machao28, madai27, maxiu25, zhangfei28, liubei32, guanyu50, guanping32, guansuo31, guanxing20);
+
+//************************************************************************
+
+Map<String, List<User>> map = CollectionsUtil.group(list,new Transformer<User, String>(){
+
+ @Override
+ public String transform(User user){
+     //提取名字 的姓
+     return user.getName().substring(0, 1);
+ }
+});
+
+LOGGER.debug(JsonUtil.format(map));
 ```
  
 **返回:**
 
 ```JSON
-    {
-        "马":[{
-                "age": 55,
-                "name": "马腾",
-            },{
-                "age": 28,
-                "name": "马超",
-            },{
-                "age": 27,
-                "name": "马岱",
-            },{
-                "age": 25,
-                "name": "马休",
-            }
-        ],
-        "张": [{
+{
+    "马":[{
+            "age": 55,
+            "name": "马腾",
+        },{
             "age": 28,
-            "name": "张飞",
-        }],
-        "刘": [{
+            "name": "马超",
+        },{
+            "age": 27,
+            "name": "马岱",
+        },{
+            "age": 25,
+            "name": "马休",
+        }
+    ],
+    "张": [{
+        "age": 28,
+        "name": "张飞",
+    }],
+    "刘": [{
+        "age": 32,
+        "name": "刘备",
+    }],
+    "关": [{
+            "age": 50,
+            "name": "关羽",
+        },{
             "age": 32,
-            "name": "刘备",
-        }],
-        "关": [{
-                "age": 50,
-                "name": "关羽",
-            },{
-                "age": 32,
-                "name": "关平",
-            },{
-                "age": 31,
-                "name": "关索",
-            },{
-                "age": 18,
-                "name": "关兴",
-            }
-        ]
-    }
-
+            "name": "关平",
+        },{
+            "age": 31,
+            "name": "关索",
+        },{
+            "age": 18,
+            "name": "关兴",
+        }
+    ]
+}
 ```
  
 ### 7.4 group(Collection<O>, Predicate<O>, Transformer<O, T>)
@@ -735,71 +725,71 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 场景: 从user list中,提取 年龄 大于20的user,user的姓名的姓为key,user组成list,返回map 
 
 ```JAVA 
- User mateng55 = new User("马腾", 55);
- User machao28 = new User("马超", 28);
- User madai27 = new User("马岱", 27);
- User maxiu25 = new User("马休", 25);
- User zhangfei28 = new User("张飞", 28);
- User liubei32 = new User("刘备", 32);
- User guanyu50 = new User("关羽", 50);
- User guanping32 = new User("关平", 32);
- User guansuo31 = new User("关索", 31);
- User guanxing20 = new User("关兴", 18);
- 
- //************************************************************************
- List<User> list = toList(mateng55, machao28, madai27, maxiu25, zhangfei28, liubei32, guanyu50, guanping32, guansuo31, guanxing20);
- 
- //************************************************************************
- 
- Predicate<User> comparatorPredicate = BeanPredicateUtil.comparatorPredicate("age", 20, Criterion.LESS);
- Map<String, List<User>> map = CollectionsUtil.group(list, comparatorPredicate, new Transformer<User, String>(){
- 
-     @Override
-     public String transform(User user){
-         //提取名字 的姓
-         return user.getName().substring(0, 1);
-     }
- });
- 
- LOGGER.debug(JsonUtil.format(map));
+User mateng55 = new User("马腾", 55);
+User machao28 = new User("马超", 28);
+User madai27 = new User("马岱", 27);
+User maxiu25 = new User("马休", 25);
+User zhangfei28 = new User("张飞", 28);
+User liubei32 = new User("刘备", 32);
+User guanyu50 = new User("关羽", 50);
+User guanping32 = new User("关平", 32);
+User guansuo31 = new User("关索", 31);
+User guanxing20 = new User("关兴", 18);
+
+//************************************************************************
+List<User> list = toList(mateng55, machao28, madai27, maxiu25, zhangfei28, liubei32, guanyu50, guanping32, guansuo31, guanxing20);
+
+//************************************************************************
+
+Predicate<User> comparatorPredicate = BeanPredicateUtil.comparatorPredicate("age", 20, Criterion.LESS);
+Map<String, List<User>> map = CollectionsUtil.group(list, comparatorPredicate, new Transformer<User, String>(){
+
+ @Override
+ public String transform(User user){
+     //提取名字 的姓
+     return user.getName().substring(0, 1);
+ }
+});
+
+LOGGER.debug(JsonUtil.format(map));
 ```
  
 **返回:**
 
 ```JSON 
-    {
-            "马":[{
-                    "age": 55,
-                    "name": "马腾",
-                },{
-                    "age": 28,
-                    "name": "马超",
-                },{
-                    "age": 27,
-                    "name": "马岱",
-                },{
-                    "age": 25,
-                    "name": "马休"
-                }],
-            "张": [{
-                "age": 28,
-                "name": "张飞"
-            }],
-            "刘": [{
-                "age": 32,
-                "name": "刘备"
-            }],
-            "关": [{
-                    "age": 50,
-                    "name": "关羽"
-                },{
-                    "age": 32,
-                    "name": "关平"
-                },{
-                    "age": 31,
-                    "name": "关索"
-                }]
-        }
+{
+    "马":[{
+            "age": 55,
+            "name": "马腾",
+        },{
+            "age": 28,
+            "name": "马超",
+        },{
+            "age": 27,
+            "name": "马岱",
+        },{
+            "age": 25,
+            "name": "马休"
+        }],
+    "张": [{
+        "age": 28,
+        "name": "张飞"
+    }],
+    "刘": [{
+        "age": 32,
+        "name": "刘备"
+    }],
+    "关": [{
+            "age": 50,
+            "name": "关羽"
+        },{
+            "age": 32,
+            "name": "关平"
+        },{
+            "age": 31,
+            "name": "关索"
+        }]
+}
 ```
 
 ### 7.5 groupOne(Collection<O>, String)
@@ -815,29 +805,28 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 **示例:**
 
 ```JAVA
- List<User> list = new ArrayList<>();
- list.add(new User("张飞", 23));
- list.add(new User("刘备", 25));
- list.add(new User("刘备", 30));
- 
- Map<String, User> map = CollectionsUtil.groupOne(list, "name");
- LOGGER.info(JsonUtil.format(map));
+List<User> list = new ArrayList<>();
+list.add(new User("张飞", 23));
+list.add(new User("刘备", 25));
+list.add(new User("刘备", 30));
 
+Map<String, User> map = CollectionsUtil.groupOne(list, "name");
+LOGGER.info(JsonUtil.format(map));
 ```
  
 **返回:**
 
 ```JSON
- {
-        "张飞":         {
-            "age": 23,
-            "name": "张飞"
-        },
-        "刘备":         {
-            "age": 25,
-            "name": "刘备"
-        }
+{
+    "张飞":         {
+        "age": 23,
+        "name": "张飞"
+    },
+    "刘备":         {
+        "age": 25,
+        "name": "刘备"
     }
+}
 ```
  
 ## 8.删除
@@ -862,28 +851,28 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 **示例:**
 
 ```JAVA
- List<String> list = new ArrayList<>();
- list.add("xinge");
- list.add("feilong1");
- list.add("feilong2");
- list.add("feilong2");
- 
- LOGGER.info(JsonUtil.format(CollectionsUtil.remove(list, "feilong2")));
+List<String> list = new ArrayList<>();
+list.add("xinge");
+list.add("feilong1");
+list.add("feilong2");
+list.add("feilong2");
+
+LOGGER.info(JsonUtil.format(CollectionsUtil.remove(list, "feilong2")));
 ```
  
 **返回:**
 ```JSON
- ["xinge","feilong1"]
+["xinge","feilong1"]
 ```
  
 此时,原来的list不变: 
 ```JAVA
- LOGGER.info(JsonUtil.format(list));
+LOGGER.info(JsonUtil.format(list));
 ```
  
 **输出 : **
 ```JSON
- ["xinge","feilong1","feilong2","feilong2"]
+["xinge","feilong1","feilong2","feilong2"]
 ```
 
 ### 8.2 removeAll(Collection<O>, Collection<O>)
@@ -898,13 +887,13 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 场景: 从list中删除 "feilong2","feilong1"元素 
 
 ```JAVA
- List<String> list = toList("xinge", "feilong1", "feilong2", "feilong2");
- List<String> removeList = CollectionsUtil.removeAll(list, toList("feilong2", "feilong1"));
+List<String> list = toList("xinge", "feilong1", "feilong2", "feilong2");
+List<String> removeList = CollectionsUtil.removeAll(list, toList("feilong2", "feilong1"));
 ```
  
 **返回:**
 ```JSON
- ["xinge"]
+["xinge"]
 ```
 ### 8.3 removeAll(Collection<O>, String, V...)
 
@@ -918,41 +907,41 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 **示例1:**
 
 ```JAVA
- List<User> objectCollection = new ArrayList<>();
- objectCollection.add(new User("张飞", 23));
- objectCollection.add(new User("关羽", 24));
- objectCollection.add(new User("刘备", 25));
- 
- List<User> removeAll = CollectionsUtil.removeAll(objectCollection, "name", "刘备");
- LOGGER.info(JsonUtil.format(removeAll));
+List<User> objectCollection = new ArrayList<>();
+objectCollection.add(new User("张飞", 23));
+objectCollection.add(new User("关羽", 24));
+objectCollection.add(new User("刘备", 25));
+
+List<User> removeAll = CollectionsUtil.removeAll(objectCollection, "name", "刘备");
+LOGGER.info(JsonUtil.format(removeAll));
 ```
  
 **返回:**
 
 ```JSON
- [{
-            "age": 23,
-            "name": "张飞"
-        },{
-            "age": 24,
-            "name": "关羽"
-        }]
+[{
+    "age": 23,
+    "name": "张飞"
+},{
+    "age": 24,
+    "name": "关羽"
+}]
 ```
 
 **示例2:**
 
 ```JAVA
- List<User> removeAll = CollectionsUtil.removeAll(objectCollection, "name", "刘备","关羽");
- LOGGER.info(JsonUtil.format(removeAll));
+List<User> removeAll = CollectionsUtil.removeAll(objectCollection, "name", "刘备","关羽");
+LOGGER.info(JsonUtil.format(removeAll));
 ```
  
 **返回:**
 
 ```JSON
- [{
- "age": 23,
- "name": "张飞"
- }]
+[{
+"age": 23,
+"name": "张飞"
+}]
 ```
 
 ### 8.4 removeAll(Collection<O>, String, Collection<V>)
@@ -968,26 +957,26 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 场景: 从 User list中,删除 name是 "张飞"或者是"刘备"的 User 
 
 ```JAVA
- List<User> list = new ArrayList<>();
- list.add(new User("张飞", 23));
- list.add(new User("关羽", 24));
- list.add(new User("刘备", 25));
- 
- List<String> propertyValueList = new ArrayList<>();
- propertyValueList.add("张飞");
- propertyValueList.add("刘备");
- 
- List<User> removeAll = CollectionsUtil.removeAll(list, "name", propertyValueList);
- LOGGER.info(JsonUtil.format(removeAll));
+List<User> list = new ArrayList<>();
+list.add(new User("张飞", 23));
+list.add(new User("关羽", 24));
+list.add(new User("刘备", 25));
+
+List<String> propertyValueList = new ArrayList<>();
+propertyValueList.add("张飞");
+propertyValueList.add("刘备");
+
+List<User> removeAll = CollectionsUtil.removeAll(list, "name", propertyValueList);
+LOGGER.info(JsonUtil.format(removeAll));
 ```
  
 **返回:**
 
 ```JSON
- [{
- "age": 24,
- "name": "关羽"
- }]
+[{
+"age": 24,
+"name": "关羽"
+}]
 ```
 
 ### 8.5 removeDuplicate(Collection<O>)
@@ -997,20 +986,19 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 **示例:**
 
 ```JAVA
- List<String> list = new ArrayList<>();
- list.add("feilong1");
- list.add("feilong2");
- list.add("feilong2");
- list.add("feilong3");
- 
- LOGGER.info(JsonUtil.format(CollectionsUtil.removeDuplicate(list)));
+List<String> list = new ArrayList<>();
+list.add("feilong1");
+list.add("feilong2");
+list.add("feilong2");
+list.add("feilong3");
 
+LOGGER.info(JsonUtil.format(CollectionsUtil.removeDuplicate(list)));
 ```
  
 返回:
 
 ```JSON
- ["feilong1","feilong2","feilong3"]
+["feilong1","feilong2","feilong3"]
 ```
  
 **注意:**
@@ -1031,22 +1019,21 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 **示例:**
 
 ```JAVA
- 
- List<String> list = new ArrayList<>();
- list.add("xinge");
- list.add("feilong1");
- list.add("feilong2");
- list.add("feilong2");
- 
- Transformer<String, Object> nullTransformer = TransformerUtils.nullTransformer();
- List<Object> collect = CollectionsUtil.collect(list, nullTransformer);
- LOGGER.info(JsonUtil.format(collect, 0, 0));
+List<String> list = new ArrayList<>();
+list.add("xinge");
+list.add("feilong1");
+list.add("feilong2");
+list.add("feilong2");
+
+Transformer<String, Object> nullTransformer = TransformerUtils.nullTransformer();
+List<Object> collect = CollectionsUtil.collect(list, nullTransformer);
+LOGGER.info(JsonUtil.format(collect, 0, 0));
 ```
  
 **返回:**
 
 ```JSON
- [null,null,null,null]
+[null,null,null,null]
 ```
  
 更多的,使用这个方法来处理两个不同类型的转换:
@@ -1056,35 +1043,35 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 **代码示例: **
 
 ```JAVA
- class ToShoppingCartLineCommandTransformer implements Transformer<CookieShoppingCartLine, ShoppingCartLineCommand>{
- 
-     private static final String[] COPY_PROPERTY_NAMES = {"skuId","extentionCode","quantity","createTime","settlementState","lineGroup" };
- 
-     public ShoppingCartLineCommand transform(CookieShoppingCartLine cookieShoppingCartLine){
-         // 将cookie中的购物车 转换为 shoppingCartLineCommand
-         ShoppingCartLineCommand shoppingLineCommand = new ShoppingCartLineCommand();
-         PropertyUtil.copyProperties(shoppingLineCommand, cookieShoppingCartLine, COPY_PROPERTY_NAMES);
- 
-         shoppingLineCommand.setId(cookieShoppingCartLine.getId());
-         shoppingLineCommand.setGift(null == cookieShoppingCartLine.getIsGift() ? false : cookieShoppingCartLine.getIsGift());
- 
-         return shoppingLineCommand;
-     }
+class ToShoppingCartLineCommandTransformer implements Transformer<CookieShoppingCartLine, ShoppingCartLineCommand>{
+
+ private static final String[] COPY_PROPERTY_NAMES = {"skuId","extentionCode","quantity","createTime","settlementState","lineGroup" };
+
+ public ShoppingCartLineCommand transform(CookieShoppingCartLine cookieShoppingCartLine){
+     // 将cookie中的购物车 转换为 shoppingCartLineCommand
+     ShoppingCartLineCommand shoppingLineCommand = new ShoppingCartLineCommand();
+     PropertyUtil.copyProperties(shoppingLineCommand, cookieShoppingCartLine, COPY_PROPERTY_NAMES);
+
+     shoppingLineCommand.setId(cookieShoppingCartLine.getId());
+     shoppingLineCommand.setGift(null == cookieShoppingCartLine.getIsGift() ? false : cookieShoppingCartLine.getIsGift());
+
+     return shoppingLineCommand;
  }
+}
 ```
  
 然后调用: 
 
 ```JAVA
- public List<ShoppingCartLineCommand> load(HttpServletRequest request){
-     // 获取cookie中的购物车行集合
-     List<CookieShoppingCartLine> cookieShoppingCartLineList = getCookieShoppingCartLines(request);
-     if (isNullOrEmpty(cookieShoppingCartLineList)){
-         return null;
-     }
- 
-     return CollectionsUtil.collect(cookieShoppingCartLineList, new ToShoppingCartLineCommandTransformer());
+public List<ShoppingCartLineCommand> load(HttpServletRequest request){
+ // 获取cookie中的购物车行集合
+ List<CookieShoppingCartLine> cookieShoppingCartLineList = getCookieShoppingCartLines(request);
+ if (isNullOrEmpty(cookieShoppingCartLineList)){
+     return null;
  }
+
+ return CollectionsUtil.collect(cookieShoppingCartLineList, new ToShoppingCartLineCommandTransformer());
+}
 ```
  
 ### 9.2 collect(Iterator<O>, Transformer<? super O, ? extends T>)
@@ -1096,15 +1083,15 @@ Map<String, List<User>> map = CollectionsUtil.group(list, "name", comparatorPred
 场景: 一个简单的将list中的所有元素转成null 
 
 ```JAVA
- List<String> list = toList("xinge", "feilong1", "feilong2", "feilong2");
- 
- Transformer<String, Object> nullTransformer = TransformerUtils.nullTransformer();
- List<Object> collect = CollectionsUtil.collect(list.iterator(), nullTransformer);
- LOGGER.info(JsonUtil.format(collect, 0, 0));
+List<String> list = toList("xinge", "feilong1", "feilong2", "feilong2");
+
+Transformer<String, Object> nullTransformer = TransformerUtils.nullTransformer();
+List<Object> collect = CollectionsUtil.collect(list.iterator(), nullTransformer);
+LOGGER.info(JsonUtil.format(collect, 0, 0));
 ```
  
 **返回:**
 
 ```JSON
- [null,null,null,null]
+[null,null,null,null]
 ```

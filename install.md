@@ -1,4 +1,8 @@
-## 1. git clone https://github.com/venusdrogon/feilong-platform.git --depth 1
+可能有些小伙伴想自行下载并install 进行研究, 你需要执行以下步骤
+
+## 1. 下载 feilong-platform
+
+git clone https://github.com/venusdrogon/feilong-platform.git --depth 1
 
 ```bat
 E:\work>git clone https://github.com/venusdrogon/feilong-platform.git --depth 1
@@ -9,7 +13,9 @@ remote: Total 9 (delta 0), reused 6 (delta 0), pack-reused 0
 Unpacking objects: 100% (9/9), done.
 ```
 
-## 2. mvn install -f feilong-platform
+## 2. install feilong-platform
+
+mvn install -f feilong-platform
 
 ```bat
 E:\work>mvn install -f feilong-platform
@@ -47,7 +53,9 @@ orm\parent\1.9.7-SNAPSHOT\parent-1.9.7-SNAPSHOT.pom
 [INFO] ------------------------------------------------------------------------
 ```
 
-## 3. git clone https://github.com/venusdrogon/feilong-core.git --depth 1
+## 3. 下载 feilong-core
+
+git clone https://github.com/venusdrogon/feilong-core.git --depth 1
 
 ```bat
 E:\work>git clone https://github.com/venusdrogon/feilong-core.git --depth 1
@@ -60,7 +68,9 @@ Receiving objects: 100% (509/509), 400.94 KiB | 252.00 KiB/s, done.
 Resolving deltas: 100% (317/317), done.
 ```
 
-## 4.mvn install -f feilong-core
+## 4. install feilong-core
+
+mvn install -f feilong-core
 
 ```bat
 E:\work>mvn install -f feilong-core
@@ -190,3 +200,15 @@ opment\repository\com\feilong\platform\feilong-core\1.9.7-SNAPSHOT\feilong-core-
 [INFO] Final Memory: 21M/89M
 [INFO] ------------------------------------------------------------------------
 ```
+
+## 5.帮助 
+
+如果仍旧有问题,您可以
+
+:cyclone: feilong 即时交流
+
+|QQ 群 `243306798`
+:---------
+|![](http://i.imgur.com/cIfglCa.png)
+
+--完

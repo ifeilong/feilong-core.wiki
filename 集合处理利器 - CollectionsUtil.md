@@ -835,8 +835,6 @@ LOGGER.info(JsonUtil.format(map));
 :---- | :---------
 **remove**(Collection<O>, O)|  从 objectCollection中 删除removeElement (原集合对象不变). 
 **removeAll**(Collection<O>, Collection<O>)|  从 objectCollection中删除所有的 removeCollection (原集合对象不变). 
-**removeAll**(Collection<O>, String, V...)|  从 objectCollection中 删除所有的 propertyName 值是在 propertyValues中的对象 (原集合对象不变). 
-**removeAll**(Collection<O>, String, Collection<V>)|  从 objectCollection中 删除所有的 propertyName 值在 propertyValueList集合中的对象 (原集合对象不变). 
 **removeDuplicate**(Collection<O>)| 去重,返回没有重复元素的新list (原集合对象不变). 
 
 ### 8.1 remove(Collection<O>, O)
@@ -895,91 +893,8 @@ List<String> removeList = CollectionsUtil.removeAll(list, toList("feilong2", "fe
 ```JSON
 ["xinge"]
 ```
-### 8.3 removeAll(Collection<O>, String, V...)
 
-从 `objectCollection`中 删除所有的 `propertyName` 值是在 `propertyValues`中的对象 (原集合对象不变). 
-
-**说明:**
-- 返回剩余的集合 (原集合对象objectCollection不变),如果你不想修改 objectCollection的话,不能直接调用 `collection.removeAll(remove);`,这个方法非常有用. 
-- 该方法等同于 `selectRejected(Collection, String, Object) `
-- 底层实现是调用的 `ListUtils.removeAll(Collection, Collection)`,将不是removeElement的元素加入到新的list返回. 
-- 
-**示例1:**
-
-```JAVA
-List<User> objectCollection = new ArrayList<>();
-objectCollection.add(new User("张飞", 23));
-objectCollection.add(new User("关羽", 24));
-objectCollection.add(new User("刘备", 25));
-
-List<User> removeAll = CollectionsUtil.removeAll(objectCollection, "name", "刘备");
-LOGGER.info(JsonUtil.format(removeAll));
-```
- 
-**返回:**
-
-```JSON
-[{
-    "age": 23,
-    "name": "张飞"
-},{
-    "age": 24,
-    "name": "关羽"
-}]
-```
-
-**示例2:**
-
-```JAVA
-List<User> removeAll = CollectionsUtil.removeAll(objectCollection, "name", "刘备","关羽");
-LOGGER.info(JsonUtil.format(removeAll));
-```
- 
-**返回:**
-
-```JSON
-[{
-"age": 23,
-"name": "张飞"
-}]
-```
-
-### 8.4 removeAll(Collection<O>, String, Collection<V>)
-
-从 `objectCollection`中 删除所有的 `propertyName` 值在 `propertyValueList`集合中的对象 (原集合对象不变). 
-
-**说明:**
-- 返回剩余的集合 (原集合对象objectCollection不变),如果你不想修改 objectCollection的话,不能直接调用 `collection.removeAll(remove)`;,这个方法非常有用. 
-- 该方法等同于 `selectRejected(Collection, String, Collection)` 
-- 底层实现是调用的 `ListUtils.removeAll(Collection, Collection)`,将不是removeElement的元素加入到新的list返回. 
-- 
-**示例:**
-场景: 从 User list中,删除 name是 "张飞"或者是"刘备"的 User 
-
-```JAVA
-List<User> list = new ArrayList<>();
-list.add(new User("张飞", 23));
-list.add(new User("关羽", 24));
-list.add(new User("刘备", 25));
-
-List<String> propertyValueList = new ArrayList<>();
-propertyValueList.add("张飞");
-propertyValueList.add("刘备");
-
-List<User> removeAll = CollectionsUtil.removeAll(list, "name", propertyValueList);
-LOGGER.info(JsonUtil.format(removeAll));
-```
- 
-**返回:**
-
-```JSON
-[{
-"age": 24,
-"name": "关羽"
-}]
-```
-
-### 8.5 removeDuplicate(Collection<O>)
+### 8.3 removeDuplicate(Collection<O>)
 
 去重,返回没有重复元素的新list (原集合对象不变). 
 

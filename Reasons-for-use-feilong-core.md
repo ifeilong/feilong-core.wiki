@@ -1,3 +1,14 @@
+![](http://i.imgur.com/NCuo13D.png)
+
+**对比1:**
+
+![](http://i.imgur.com/rJnESSq.png)
+
+**对比2:**
+
+![](http://i.imgur.com/FG9ty3Q.png)
+
+
 1.	有常用专属工具类 (如处理日期的 `DateUtil`,处理集合的 `CollectionsUtil`,类型转换的`ConvertUtil` 等等等)
 1.	有常用JAVA常量类 (如日期格式 `DatePattern`, 时间间隔 `TimeInterval` 等等等)
 1.	不必要的`Exception` 转成`RuntimeException`,减少不必要的代码

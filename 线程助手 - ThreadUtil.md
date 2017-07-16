@@ -179,3 +179,15 @@ void **execute**(List<T> list,int eachSize,Map<String, ?> paramsMap,PartitionRun
     }
     29:21 INFO  (ThreadUtilExample.java:164) [testExecuteTestUsePartitionRunnableBuilderParamsMap()] use time:2秒181毫秒
 ```
+
+
+
+## 2.创建指定数量 **threadCount** 的线程,并执行
+
+方法 | Description 
+:---- | :---------
+void **execute**(Runnable runnable,int threadCount) | 创建指定数量 <b>threadCount</b> 的线程,并执行. 
+
+### 2.1 void **execute**(Runnable runnable,int threadCount)
+创建指定数量 **threadCount** 的线程,并执行. 
+

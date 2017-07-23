@@ -302,6 +302,13 @@ public void testVelocityParseTemplateWithClasspathResourceLoader(){
 
 ```
 
+## 性能对比
+
+image::https://user-images.githubusercontent.com/3479472/28501853-87f4c8c2-7017-11e7-99db-3b2d47c803a8.png[]
+
+在性能上 String format 是最差的
+
+字符串 ++ 最快, StringBuilder 次之 , slf4j 的格式化再次之
 
 ## 参考
 

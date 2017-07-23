@@ -268,10 +268,11 @@ public void testVelocityParseString(){
 
 该方法适合于 字符串模板独立成文件, 方便维护
 
-路径是classpath 下面
+路径是classpath 下面, 比如  velocity/path.vm
 
-![image](https://user-images.githubusercontent.com/3479472/28497395-a52f617c-6fb8-11e7-9902-66249985242a.png)
+image::https://user-images.githubusercontent.com/3479472/28497395-a52f617c-6fb8-11e7-9902-66249985242a.png[]
 
+此时代码需要如此调用:
 
 ```JAVA
 

@@ -306,9 +306,20 @@ public void testVelocityParseTemplateWithClasspathResourceLoader(){
 
 image::https://user-images.githubusercontent.com/3479472/28501853-87f4c8c2-7017-11e7-99db-3b2d47c803a8.png[]
 
+上图是 分别循环 100000, 500000, 1000000, 2000000 统计出来的数据
+
 在性能上 String format 是最差的
 
 字符串 ++ 最快, StringBuilder 次之 , slf4j 的格式化再次之
+
+**测试硬件概览:**
+
+```
+  型号名称：	MacBook Pro
+  处理器名称：	Intel Core i5
+  处理器速度：	2.9 GHz
+  内存：	16 GB
+```
 
 ## 参考
 

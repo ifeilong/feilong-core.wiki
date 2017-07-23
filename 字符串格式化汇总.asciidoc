@@ -204,9 +204,7 @@ public void testReplace(){
 
 - 模块可以定义变量名字了,不怕混乱
 
-缺点:
-
-- 此方法只能替换字符串,而不能像el表达式一样使用对象属性之类的来替换
+NOTE: 此方法只能替换字符串,而不能像el表达式一样使用对象属性之类的来替换
 
 
 ## VelocityUtil.parseString(String, Map<String, ?>)

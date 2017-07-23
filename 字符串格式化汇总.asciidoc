@@ -8,15 +8,13 @@
 
 > 我要生成一个如此格式的路径,有什么办法?
 
-String path= "/home/expressdelivery/${yearMonth}/${expressDeliveryType}/vipQuery_${fileName}.log";
+> String path= "/home/expressdelivery/${yearMonth}/${expressDeliveryType}/vipQuery_${fileName}.log";
 
-其中的:
-
+> 其中的:
 [horizontal]
 yearMonth:: 是当前日期的年月
 expressDeliveryType:: 是物流方式的类型,以顺丰sf举例 ,如果是其他快递会是其他值
 fileName:: 是当前时间的时间戳
-
 
 ,我们来统计一下
 

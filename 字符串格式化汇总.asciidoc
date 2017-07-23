@@ -13,7 +13,7 @@
 - expressDeliveryType是 sf ,如果是其他快递会是其他值
 - fileName 是个当前时间的时间戳
 
-## 1. ++
+## ++
 
 对于初学JAVA的蒙童,大约都会使用这招
 
@@ -41,7 +41,7 @@ public void testAdd(){
 
 ```
 
-## 2. StringBuffer / StringBuilder
+## StringBuffer / StringBuilder
 
 ```JAVA
 
@@ -82,7 +82,7 @@ public void testStringBuilder(){
 - 代码太长了
 
 
-## 3. StringUtil.format(String, Object...)
+## StringUtil.format(String, Object...)
 
 使用 `com.feilong.core.lang.StringUtil.format(String, Object...)`
 
@@ -112,7 +112,7 @@ public void testStringFormat(){
 
 
 
-## 4. MessageFormatUtil.format(String, Object...)
+## MessageFormatUtil.format(String, Object...)
 
 使用 `com.feilong.core.text.MessageFormatUtil.format(String, Object...)`
 
@@ -142,7 +142,7 @@ public void testMessageFormat(){
 ```
 
 
-## 5. Slf4jUtil.format(String, Object...)
+## Slf4jUtil.format(String, Object...)
 
 使用 `com.feilong.tools.slf4j.Slf4jUtil.format(String, Object...)`
 
@@ -169,8 +169,7 @@ public void testSlf4jFormat(){
 /home/expressdelivery/2017-07/sf/vipQuery_20170723144236.log
 ```
 
-
-## 6. StringUtil.replace(CharSequence, Map<String, V>)
+## StringUtil.replace(CharSequence, Map<String, V>)
 
 使用 `com.feilong.core.lang.StringUtil.replace(CharSequence, Map<String, V>)`
 
@@ -210,7 +209,7 @@ public void testReplace(){
 - 此方法只能替换字符串,而不能像el表达式一样使用对象属性之类的来替换
 
 
-## 7 . VelocityUtil.parseString(String, Map<String, ?>)
+## VelocityUtil.parseString(String, Map<String, ?>)
 
 使用 `com.feilong.tools.velocity.VelocityUtil.parseString(String, Map<String, ?>)`
 
@@ -250,7 +249,7 @@ public void testVelocityParseString(){
 ```
 
 
-## 8 . VelocityUtil.parseTemplateWithClasspathResourceLoader(String, Map<String, ?>)
+## VelocityUtil.parseTemplateWithClasspathResourceLoader(String, Map<String, ?>)
 
 使用 `com.feilong.tools.velocity.VelocityUtil.parseTemplateWithClasspathResourceLoader(String, Map<String, ?>)`
 
@@ -289,7 +288,6 @@ public void testVelocityParseTemplateWithClasspathResourceLoader(){
     System.out.println(template);
 }
 
-
 ```
 
 输出 :
@@ -299,3 +297,9 @@ public void testVelocityParseTemplateWithClasspathResourceLoader(){
 /home/expressdelivery/2017-07/sf/vipQuery_20170723150443.log
 
 ```
+
+
+## 参考
+
+- commons-lang3
+官方地址: http://commons.apache.org/proper/commons-lang/download_lang.cgi

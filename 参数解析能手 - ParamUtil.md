@@ -10,21 +10,21 @@
 
 方法 | Description
 :---- | :---------
-String addParameter(String uriString,String paramName,String parameValue,String charsetType) | 给指定的uriString添加指定的参数 paramName 和值 parameValue.
+String addParameter(String uriString,String paramName,String paramValue,String charsetType) | 给指定的uriString添加指定的参数 paramName 和值 paramValue.
 String addParameterSingleValueMap(String uriString,Map<String, String> singleValueMap,String charsetType) | 给指定的uriString添加指定的参数 singleValueMap.
 String addParameterArrayValueMap(String uriString,Map<String, String[]> arrayValueMap,String charsetType) | 给指定的 uriString添加参数 arrayValueMap,如果uri包含指定的参数名字,那么会被新的值替换.
 
-### 1.1 String addParameter(String uriString,String paramName,String parameValue,String charsetType)
+### 1.1 String addParameter(String uriString,String paramName,String paramValue,String charsetType)
 
-给指定的uriString添加指定的参数 paramName 和值 parameValue.
+给指定的uriString添加指定的参数 paramName 和值 paramValue.
 
 **说明:**
-- 如果原来的uriString没有指定的参数paramName,那么追加新的参数paramName和值parameValue.
-- 如果原来的uriString有指定的参数paramName,那么会被新的值替换parameValue.
-- 如果原来的uriString有指定的参数paramName,并且是多值类型(参数数组),那么多值参数中第一个会被新的值替换parameValue,其他的被丢弃.
-- 如果原来的uriString有参数,不管是拼接还是替换都会保持参数的原始顺序.
-- 如果uriString带有? 和参数,会先被截取,最后再拼接.
-- 如果uriString不带?,则自动增加?
+- 如果原来的`uriString`没有指定的参数paramName,那么追加新的参数paramName和值paramValue.
+- 如果原来的`uriString`有指定的参数paramName,那么会被新的值替换paramValue.
+- 如果原来的`uriString`有指定的参数paramName,并且是多值类型(参数数组),那么多值参数中第一个会被新的值替换paramValue,其他的被丢弃.
+- 如果原来的`uriString`有参数,不管是拼接还是替换都会保持参数的原始顺序.
+- 如果`uriString`带有? 和参数,会先被截取,最后再拼接.
+- 如果`uriString`不带?,则自动增加?
 
 **示例:**
 ```JAVA
@@ -46,9 +46,9 @@ http://www.feilong.com:8888/esprit-frontend/search.htm?keyword=%E6%81%A4&page=&l
 给指定的uriString添加指定的参数 `singleValueMap`.
 
 **说明:**
-- 如果原来的 `uriString` 没有指定的参数paramName,那么循环arrayValueMap,追加新的参数paramName和值 parameValue.
-- 如果原来的 `uriString` 有指定的参数paramName,那么会被新的值替换parameValue.
-- 如果原来的 `uriString` 有指定的参数paramName,并且是多值类型(参数数组),那么多值参数中第一个会被新的值替换parameValue,其他的被丢弃.
+- 如果原来的 `uriString` 没有指定的参数paramName,那么循环arrayValueMap,追加新的参数paramName和值 paramValue.
+- 如果原来的 `uriString` 有指定的参数paramName,那么会被新的值替换paramValue.
+- 如果原来的 `uriString` 有指定的参数paramName,并且是多值类型(参数数组),那么多值参数中第一个会被新的值替换paramValue,其他的被丢弃.
 - 如果原来的 `uriString` 有参数,不管是拼接还是替换都会保持参数的原始顺序.
 - 如果 `uriString` 带有? 和参数,会先被截取,最后再拼接.
 - 如果 `uriString` 不带?,则自动增加?
@@ -95,10 +95,10 @@ http://www.feilong.com:8888/esprit-frontend/search.htm?keyword=%E6%81%A4&page=&l
 给指定的 `uriString` 添加参数 `arrayValueMap`,如果uri包含指定的参数名字,那么会被新的值替换.
 
 **说明:**
-- 如果原来的 `uriString` 没有指定的参数paramName,那么循环arrayValueMap,追加新的参数paramName和值 parameValue.
-- 如果原来的 `uriString` 有指定的参数paramName,那么会被新的值替换parameValue.
-- 如果原来的 `uriString` 有指定的参数paramName,并且是多值类型(参数数组),那么多值参数中第一个会被新的值替换parameValue,其他的被丢弃.
-- 如果原来的uriString有参数,不管是拼接还是替换都会保持参数的原始顺序.
+- 如果原来的 `uriString` 没有指定的参数paramName,那么循环arrayValueMap,追加新的参数paramName和值 paramValue.
+- 如果原来的 `uriString` 有指定的参数paramName,那么会被新的值替换paramValue.
+- 如果原来的 `uriString` 有指定的参数paramName,并且是多值类型(参数数组),那么多值参数中第一个会被新的值替换paramValue,其他的被丢弃.
+- 如果原来的`uriString`有参数,不管是拼接还是替换都会保持参数的原始顺序.
 - 如果 `uriString` 带有? 和参数,会先被截取,最后再拼接.
 - 如果 `uriString` 不带?,则自动增加?
 

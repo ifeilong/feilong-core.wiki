@@ -8,11 +8,11 @@
 
 ## 1.添加参数.
 
-方法 | Description
-:---- | :---------
-String addParameter(String uriString,String paramName,String paramValue,String charsetType) | 给指定的uriString添加指定的参数 paramName 和值 paramValue.
-String addParameterSingleValueMap(String uriString,Map<String, String> singleValueMap,String charsetType) | 给指定的uriString添加指定的参数 singleValueMap.
-String addParameterArrayValueMap(String uriString,Map<String, String[]> arrayValueMap,String charsetType) | 给指定的 uriString添加参数 arrayValueMap,如果uri包含指定的参数名字,那么会被新的值替换.
+返回类型|方法 | Description
+:---- |:---- | :---------
+String |addParameter(String uriString,String paramName,String paramValue,String charsetType) | 给指定的uriString添加指定的参数 paramName 和值 paramValue.
+String |addParameterSingleValueMap(String uriString,Map<String, String> singleValueMap,String charsetType) | 给指定的uriString添加指定的参数 singleValueMap.
+String |addParameterArrayValueMap(String uriString,Map<String, String[]> arrayValueMap,String charsetType) | 给指定的 uriString添加参数 arrayValueMap,如果uri包含指定的参数名字,那么会被新的值替换.
 
 ### 1.1 String addParameter(String uriString,String paramName,String paramValue,String charsetType)
 
@@ -138,12 +138,12 @@ www.baidu.com?a=b&province=%E6%B1%9F%E8%8B%8F%E7%9C%81&city=%E5%8D%97%E9%80%9A%E
 
 ## 2.转换.
 
-方法 | Description
-:---- | :---------
-Map<String, String> toSingleValueMap(String queryString,String charsetType) | 将a=1&b=2这样格式的 queryString数据转换成map.
-String toNaturalOrderingQueryString(Map<String, String> singleValueMap) | 将 singleValueMap 转成自然排序的 queryString 字符串.
-String toQueryStringUseSingleValueMap(Map<String, String> singleValueMap) | 将singleValueMap转成 queryString.
-String toQueryStringUseArrayValueMap(Map<String, String[]> arrayValueMap) | 只是简单的将map的key value 连接起来,最终格式类似于 url 的queryString.
+返回类型|方法 | Description
+:---- |:---- | :---------
+Map<String, String> |toSingleValueMap(String queryString,String charsetType) | 将a=1&b=2这样格式的 queryString数据转换成map.
+String |toNaturalOrderingQueryString(Map<String, String> singleValueMap) | 将 singleValueMap 转成自然排序的 queryString 字符串.
+String |toQueryStringUseSingleValueMap(Map<String, String> singleValueMap) | 将singleValueMap转成 queryString.
+String |toQueryStringUseArrayValueMap(Map<String, String[]> arrayValueMap) | 只是简单的将map的key value 连接起来,最终格式类似于 url 的queryString.
 
 ### 2.1 Map<String, String> toSingleValueMap(String queryString,String charsetType)
 
@@ -310,9 +310,9 @@ String toQueryStringUseArrayValueMap(Map<String, String[]> arrayValueMap) | 只�
 
 ## 3.拼接.
 
-方法 | Description
-:---- | :---------
-String joinValuesOrderByIncludeKeys(Map<K, String> singleValueMap,K...includeKeys) | 在singleValueMap中取到指定includeKeys key的value,连接起来(不使用任何连接符).
+返回类型|方法 | Description
+:---- |:---- | :---------
+String |joinValuesOrderByIncludeKeys(Map<K, String> singleValueMap,K...includeKeys) | 在singleValueMap中取到指定includeKeys key的value,连接起来(不使用任何连接符).
 
 ### 3.1 String joinValuesOrderByIncludeKeys(Map<K, String> singleValueMap,K...includeKeys)
 

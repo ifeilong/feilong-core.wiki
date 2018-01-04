@@ -54,3 +54,8 @@
 `DatePattern.mmss`  										| `mmss`
 `DatePattern.HH`  										| `HH`
 `DatePattern.TO_STRING_STYLE`  							| `EEE MMM dd HH:mm:ss zzz yyyy`
+`DatePattern.DOTS_DATE`  since 1.10.7							| `yyyy.MM.dd`
+`DatePattern.DOTS_DATE_AND_TIME_WITHOUT_SECOND` since 1.10.7  							| `yyyy.MM.dd HH:mm`
+`DatePattern.DOTS_DATE_AND_TIME` since 1.10.7  							| `yyyy.MM.dd HH:mm:ss`
+`DatePattern.DOTS_DATE_AND_TIME_WITH_MILLISECOND`  since 1.10.7 							| `yyyy.MM.dd HH:mm:ss.SSS`
+

@@ -7,17 +7,13 @@
 原先你需要写成:
 
 ```JAVA
-
 	DateUtil.toString(new Date(), "yyyy-MM-dd HH:mm:ss")
-	
 ```
 
 现在你可以:
 
 ```JAVA
-
 	DateUtil.toString(new Date(), DatePattern.COMMON_DATE_AND_TIME)
-
 ```
 
 ### 1.1 优点

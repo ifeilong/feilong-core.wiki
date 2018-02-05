@@ -20,7 +20,7 @@
 ```JAVA
 public class StringAppendTest extends AbstractPerformanceTest{
 
-    private static final int LOOP_COUNT = 100000;
+    private static final int LOOP_COUNT = 100_0000;
 
     //---------------------------------------------------------------
 
@@ -75,11 +75,6 @@ public class StringAppendTest extends AbstractPerformanceTest{
 
     //---------------------------------------------------------------
 
-    /**
-     * Builds the total count and separate entity.
-     *
-     * @return the total count and separate entity
-     */
     @Override
     protected TotalCountAndSeparateEntity buildTotalCountAndSeparateEntity(){
         return new TotalCountAndSeparateEntity(1, 1);
@@ -91,9 +86,9 @@ public class StringAppendTest extends AbstractPerformanceTest{
 
 ## 性能对比
 
-image::https://user-images.githubusercontent.com/3479472/28501853-87f4c8c2-7017-11e7-99db-3b2d47c803a8.png[]
+image::https://user-images.githubusercontent.com/3479472/35825584-49fc5dbc-0af1-11e8-820d-36bcae8146d4.png[]
 
-上图是 循环   1000000 统计出来的数据
+上图是 循环  1000000 统计出来的数据
 
 在性能上 ++ 是最差的
 
@@ -108,7 +103,4 @@ StringBuilder 最快
   内存：	16 GB
 ```
 
-## 参考
 
-- commons-lang3
-官方地址: http://commons.apache.org/proper/commons-lang/download_lang.cgi

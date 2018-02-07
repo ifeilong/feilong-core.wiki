@@ -8,6 +8,7 @@
 
 - +
 - string concat
+- String.join (since jdk8)
 - StringBuffer append
 - StringBuilder append
 
@@ -26,7 +27,7 @@ public class StringAppendTest extends AbstractPerformanceTest{
 
     @Override
     protected String[] buildFieldArray(){
-        return toArray("+", "String concat", "StringBuffer.append", "StringBuilder.append");
+        return toArray("+", "String concat", "String.join", "StringBuffer.append", "StringBuilder.append");
     }
 
     //---------------------------------------------------------------
@@ -52,6 +53,14 @@ public class StringAppendTest extends AbstractPerformanceTest{
                         }
                         break;
 
+                    //since 20180207
+                    case "String.join":
+                        String j = "j";
+                        for (int i = 0; i < LOOP_COUNT; i++){
+                            j = String.join(j, "j");
+                        }
+                        break;
+
                     case "StringBuffer.append":
                         StringBuffer e = new StringBuffer("e");
                         for (int i = 0; i < LOOP_COUNT; i++){
@@ -73,22 +82,15 @@ public class StringAppendTest extends AbstractPerformanceTest{
         };
     }
 
-    //---------------------------------------------------------------
-
-    @Override
-    protected TotalCountAndSeparateEntity buildTotalCountAndSeparateEntity(){
-        return new TotalCountAndSeparateEntity(1, 1);
-    }
-
 }
 ```
 
 
 ## 性能对比
 
-image::https://user-images.githubusercontent.com/3479472/35825584-49fc5dbc-0af1-11e8-820d-36bcae8146d4.png[]
+image::https://user-images.githubusercontent.com/3479472/35917725-195c16ca-0c4a-11e8-813e-c381330befa6.png[]
 
-上图是 循环  1000000 统计出来的数据
+上图是 循环  100,0000 统计出来的数据
 
 在性能上 ++ 是最差的
 

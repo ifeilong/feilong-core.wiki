@@ -54,9 +54,9 @@ Class | Description
 
 file 
 :---- 
-[字符串拼接汇总.asciidoc](字符串拼接汇总.asciidoc) 
-[字符串格式化汇总.md](字符串格式化汇总.md)  
-[字符串格式化汇总.asciidoc](字符串格式化汇总.asciidoc)  
-[MYSQL- function 传参 concat 中文乱码.md](MYSQL- function 传参 concat 中文乱码.md)  
+[字符串拼接汇总.asciidoc](字符串拼接汇总) 
+[字符串格式化汇总.md](字符串格式化汇总)  
+[字符串格式化汇总.asciidoc](字符串格式化汇总)  
+[MYSQL- function 传参 concat 中文乱码.md](MYSQL--function-传参-concat-中文乱码.md)  
 [one-jdk7-bug-thinking.md](one-jdk7-bug-thinking.md)  
 [Calendar-DAY_OF_WEEK.md](Calendar-DAY_OF_WEEK.md)  

@@ -49,3 +49,14 @@ Class | Description
 [RegexUtil](https://github.com/venusdrogon/feilong-core/tree/master/src/main/java/com/feilong/core/util/RegexUtil.java)  | 正则表达式工具类
 [ResourceBundleUtil](https://github.com/venusdrogon/feilong-core/tree/master/src/main/java/com/feilong/core/util/ResourceBundleUtil.java)  | ResourceBundle 工具类
 [SortUtil](https://github.com/venusdrogon/feilong-core/tree/master/src/main/java/com/feilong/core/util/SortUtil.java)  | 专注于排序的工具类,对数组,list以及map有很好的支持
+
+## 文档
+
+file 
+:---- 
+[字符串拼接汇总.asciidoc](字符串拼接汇总.asciidoc) 
+[字符串格式化汇总.md](字符串格式化汇总.md)  
+[字符串格式化汇总.asciidoc](字符串格式化汇总.asciidoc)  
+[MYSQL- function 传参 concat 中文乱码.md](MYSQL- function 传参 concat 中文乱码.md)  
+[one-jdk7-bug-thinking.md](one-jdk7-bug-thinking.md)  
+[Calendar-DAY_OF_WEEK.md](Calendar-DAY_OF_WEEK.md)  

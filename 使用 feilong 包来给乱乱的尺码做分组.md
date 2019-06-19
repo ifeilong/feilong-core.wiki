@@ -127,7 +127,7 @@ maven 依赖
 
 	....
 	<properties>
-		<version.feilong-platform>1.13.2</version.feilong-platform>
+		<version.feilong-platform>1.14.0</version.feilong-platform>
 		....
 	</properties>
 
